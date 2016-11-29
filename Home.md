@@ -3,3 +3,27 @@ Welcome to the webSpoon wiki!
 More detailed how-to will be written here.
 
 Anyone can edit this wiki, so contributions are very welcome!
+
+# How to use (end-user perspective)
+
+The RAP (the underlying technology for webSpoon) supports most of the latest web browsers.
+webSpoon can also be used from smartphone/tablet.
+The detailed compatibility is described [here](http://www.eclipse.org/rap/noteworthy/3.0/).
+
+## Working with Kettle files
+
+As of ver. 0.0.0.3, the menu items regarding Kettle files behave as follows:
+
+| Item | When connected to Repository | When disconnected from Repository |
+|---|---|---|
+| Open... | **Open file in Repository** | Upload file to a random file path |
+| Open URL | **Open file in VFS** | **Open file in VFS** |
+| Save | **Save file in Repository** | Overwrite file when exists, otherwise save file to a random file path |
+| Save as... | **Save file in Repository** | Save file to another random file path |
+| Save as (VFS)... | **Save file in VFS** | **Save file in VFS** |
+| Export Repository... | Export files to a random file path (of remote server) | N/A |
+| Import Repository... | **Import file to Repository** | N/A |
+
+Those in bold fonts work as expected, but those in normal do not.
+Thus, it is strongly recommended to use webSpoon with a Repository (can be Pentaho Repository, Kettle Database Repository, or Kettle File Repository), otherwise opening/saving files does not function as you would expect.
+The steps to connect to a Repository is described [here](https://help.pentaho.com/Documentation/6.1/0J0/0C0/015) and [here](https://help.pentaho.com/Documentation/6.1/0L0/0Y0/040).
