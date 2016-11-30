@@ -27,3 +27,11 @@ As of ver. 0.0.0.3, the menu items regarding Kettle files behave as follows:
 Those in bold fonts work as expected, but those in normal do not.
 Thus, it is strongly recommended to use webSpoon with a Repository (can be Pentaho Repository, Kettle Database Repository, or Kettle File Repository), otherwise opening/saving files does not function as you would expect.
 The steps to connect to a Repository is described [here](https://help.pentaho.com/Documentation/6.1/0J0/0C0/015) and [here](https://help.pentaho.com/Documentation/6.1/0L0/0Y0/040).
+
+
+# Common problems, pitfalls and workarounds
+
+This section is devoted to common issues, and their known workaround, during a transition period we all hope will be as short as possible. This is the first section to look at whenever something does not happen the way you are used to. It is also the section in which you should contribute the most. Especially for the workaround.
+
+    Making hops
+ 
