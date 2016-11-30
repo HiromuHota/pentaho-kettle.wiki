@@ -29,7 +29,7 @@ Thus, it is strongly recommended to use webSpoon with a Repository (can be Penta
 The steps to connect to a Repository is described [here](https://help.pentaho.com/Documentation/6.1/0J0/0C0/015) and [here](https://help.pentaho.com/Documentation/6.1/0L0/0Y0/040).
 
 
-# Common problems, pitfalls and workarounds
+# Common problems, known bugs, pitfalls and workarounds
 
 This section is devoted to common issues, and their known workaround, during a transition period we all hope will be as short as possible. This is the first section to look at whenever something does not happen the way you are used to. It is also the section in which you should contribute the most. Especially for the workaround.
 
