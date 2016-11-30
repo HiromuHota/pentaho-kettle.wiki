@@ -35,3 +35,13 @@ This section is devoted to common issues, and their known workaround, during a t
 
 - [Making Hops](https://github.com/HiromuHota/pentaho-kettle/wiki/Making-Hops/_edit)
 - [Savs As.. File not found](https://github.com/HiromuHota/pentaho-kettle/wiki/Savs-As..-----No-file-found)
+
+# webSpoon as a web service
+This is a **discussion** section in how to use webSpoon as a web service. 
+
+Currently, the author's wish is to maintain the difference between the original Spoon and webSpoon as small as possible so that merging into Spoon is easy. This means that webSpoon is currently inherently intended to be used by a single user as Spoon.
+
+Therefore, for the time being (at least until merged to the main stream of Spoon), some stuff must be managed outside, like:
+
+- [JDBC drivers]
+- [Personalized own work space (individual or company level)]
