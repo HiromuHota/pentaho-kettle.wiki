@@ -1,0 +1,3 @@
+Making hops in kettle-spoon is tricky because the browser has to know which kind of gesture you intend: drag a step, click or double click on it, etc,...
+
+The solution implemented by Matt and Jens in 2008 still works: use the middle button. On modern mouses this means pressing on the roll. Admittedly, this is not a comfortable gesture, but it works.
