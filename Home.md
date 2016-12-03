@@ -33,7 +33,7 @@ The steps to connect to a Repository is described [here](https://help.pentaho.co
 
 This section is devoted to common issues, and their known workaround, during a transition period we all hope will be as short as possible. This is the first section to look at whenever something does not happen the way you are used to. It is also the section in which you should contribute the most. Especially for the workaround.
 
-- [Making Hops](https://github.com/HiromuHota/pentaho-kettle/wiki/Making-Hops/_edit)
+- [Making Hops](https://github.com/HiromuHota/pentaho-kettle/wiki/Making-Hops)
 - [Savs As.. File not found](https://github.com/HiromuHota/pentaho-kettle/wiki/Savs-As..-----No-file-found)
 
 # webSpoon as a web service
