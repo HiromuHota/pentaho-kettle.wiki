@@ -6,7 +6,7 @@ Anyone can edit this wiki, so contributions are very welcome!
 
 # How to use (end-user perspective)
 
-The RAP (the underlying technology for webSpoon) supports most of the latest web browsers.
+The RAP (the underlying technology for webSpoon) supports most of the latest web browsers, but please note that Internet Explorer 8 is not supported.
 webSpoon can also be used from smartphone/tablet.
 The detailed compatibility is described [here](http://www.eclipse.org/rap/noteworthy/3.0/).
 
