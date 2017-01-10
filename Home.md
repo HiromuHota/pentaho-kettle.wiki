@@ -35,7 +35,7 @@ This section is devoted to common issues, and their known workaround, during a t
 
 - [Making Hops](Making-Hops)
 - [Savs As.. File not found](Savs-As..-----No-file-found)
-- [Page Not Loading](PageNotLoading.md)
+- [Page Not Loading](Page-Not-Loading)
 
 # webSpoon as a web service
 This is a **discussion** section in how to use webSpoon as a web service. 
