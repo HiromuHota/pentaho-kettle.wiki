@@ -42,5 +42,6 @@ The table below shows what each role is required to do.
 
 # Current status
 
-It would be good to choose the cookie method because no management task for admin-user and fair amount of developments.
+I will choose the cookie method because of no management task for admin-user and fair amount of developments.
+It will be developed in a separate branch `webspoon-6.1_cookie` for a while.
 Any feedback will be welcomed!
