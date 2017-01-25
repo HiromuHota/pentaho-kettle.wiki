@@ -56,7 +56,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Execute SQL script                     | Scripting      | ExecSQL                          |            |          |          | 
 | File exists                            | Lookup         | FileExists                       | Y           | Y         |          | 
 | Filter Rows                            | Flow           | FilterRows                       | Y           | Y (0.6.1.5+)        |          | 
-| Fixed file input                       | Input          | FixedInput                       | Y           | N         | Get Field does not work.         | 
+| Fixed file input                       | Input          | FixedInput                       | Y           | Y (0.6.1.6+)        | "Finish" button is mis-labled as "Next"         | 
 | Formula                                | Scripting      | Formula                          |            |          |          | 
 | Fuzzy match                            | Lookup         | FuzzyMatch                       | Y           | Y         |          | 
 | Generate random credit card numbers    | Input          | RandomCCNumberGenerator          | Y           | Y         |          | 
