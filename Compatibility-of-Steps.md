@@ -9,7 +9,6 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Add sequence                           | Transform      | Sequence                         | Y           | Y         |          | 
 | Add value fields changing sequence     | Transform      | FieldsChangeSequence             |            |          |          | 
 | Add XML                                | Transform      | AddXML                           | Y           | Y         |          | 
-| Aggregate Rows                         | Deprecated     |                                  |            |          |          | 
 | Analytic Query                         | Statistics     | AnalyticQuery                    | Y           | Y         |          | 
 | Append streams                         | Flow           | Append                           | Y           | Y         |          | 
 | ARFF Output                            | Data Mining    | Arff Output                      |            |          |          | 
@@ -50,7 +49,6 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Email messages input                   | Input          | MailInput                        |            |          |          | 
 | ESRI Shapefile Reader                  | Input          | ShapeFileReader                  |            |          |          | 
 | ETL Metadata Injection                 | Flow           | MetaInject                       |            |          |          | 
-| Example plugin                         | Deprecated     |                                  |            |          |          | 
 | Execute a process                      | Utility        | ExecProcess                      |            |          |          | 
 | Execute row SQL script                 | Scripting      | ExecSQLRow                       |            |          |          | 
 | Execute SQL script                     | Scripting      | ExecSQL                          |            |          |          | 
@@ -67,7 +65,6 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Get files from result                  | Job            | FilesFromResult                  |            |          |          | 
 | Get Files Rows Count                   | Input          | GetFilesRowsCount                |            |          |          | 
 | Get ID from slave server               | Transform      | GetSlaveSequence                 |            |          |          | 
-| Get previous row fields                | Deprecated     |                                  |            |          |          | 
 | Get repository names                   | Input          | GetRepositoryNames               |            |          |          | 
 | Get rows from result                   | Job            | RowsFromResult                   |            |          |          | 
 | Get Session Variables                  | BA Server      | GetSessionVariableStep           |            |          |          | 
@@ -109,7 +106,6 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | LDAP Output                            | Output         | LDAPOutput                       |            |          |          | 
 | LDIF Input                             | Input          | LDIFInput                        |            |          |          | 
 | Load file content in memory            | Input          | LoadFileInput                    | Y           | Y         |          | 
-| LucidDB Bulk Loader                    | Deprecated     |                                  |            |          |          | 
 | LucidDB Streaming Loader               | Bulk loading   | LucidDBStreamingLoader           |            |          |          | 
 | Mail                                   | Utility        | Mail                             |            |          |          | 
 | Mail Validator                         | Validation     | MailValidator                    |            |          |          | 
@@ -202,7 +198,6 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | SQL File Output                        | Output         | SQLFileOutput                    |            |          |          | 
 | Stream lookup                          | Lookup         | StreamLookup                     | Y           | Y         |          | 
 | SSTable Output                         | Big Data       | SSTableOutput                    |            |          |          | 
-| Streaming XML Input                    | Deprecated     |                                  |            |          |          | 
 | String operations                      | Transform      | StringOperations                 | Y           | Y         |          | 
 | Strings cut                            | Transform      | StringCut                        |            |          |          | 
 | Switch / Case                          | Flow           | SwitchCase                       | Y           | Y         |          | 
@@ -231,7 +226,6 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Write to log                           | Utility        | WriteToLog                       |            |          |          | 
 | XBase input                            | Input          | XBaseInput                       | Y           | Y         |          | 
 | XML Input Stream (StAX)                | Input          | XMLInputStream                   | Y           | Y         |          | 
-| XML Input                              | Deprecated     |                                  |            |          |          | 
 | XML Join                               | Joins          | XMLJoin                          | Y           | Y         |          | 
 | XML Output                             | Output         | XMLOutput                        | Y           | Y         |          | 
 | XSD Validator                          | Validation     | XSDValidator                     |            |          |          | 

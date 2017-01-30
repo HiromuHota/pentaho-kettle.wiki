@@ -74,8 +74,6 @@ The list of standard job entries here is the same as the one in [here](http://wi
 | SQL                                   | Scripting       | SQL                                 |            |          |          | 
 | Sqoop Export                          | Big Data        | SqoopExport                         |            |          |          | 
 | Sqoop Import                          | Big Data        | SqoopImport                         |            |          |          | 
-| SSH2 Get                              | Deprecated      | SSH2\_GET                            |            |          |          | 
-| SSH2 Put                              | Deprecated      | SSH2\_PUT                            |            |          |          | 
 | Start                                 | General         | START (internal: SPECIAL)           | Y           | Y         |          | 
 | Start a PDI Cluster on YARN           | Big Data        | StartYarnKettleCluster              |            |          |          | 
 | Stop a PDI Cluster on YARN            | Big Data        | StopYarnKettleCluster               |            |          |          | 
