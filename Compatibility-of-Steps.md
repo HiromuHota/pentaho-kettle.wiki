@@ -28,7 +28,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Clone row                              | Utility        | CloneRow                         | Y           | Y         |          | 
 | Closure Generator                      | Transform      | ClosureGenerator                 | Y           | Y         |          | 
 | Combination lookup/update              | Data Warehouse | CombinationLookup                | Y           | Y         |          | 
-| Concat Fields                          | Transform      | ConcatFields                     |            |          |          | 
+| Concat Fields                          | Transform      | ConcatFields                     | Y           | Y         |          | 
 | Copy rows to result                    | Job            | RowsToResult                     | Y           | Y         |          | 
 | CouchDB Input                          | Big Data       | CouchDbInput                     |            |          |          | 
 | Credit card validator                  | Validation     | CreditCardValidator              |            |          |          | 
@@ -39,9 +39,9 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Database lookup                        | Lookup         | DBLookup                         |            |          |          | 
 | De-serialize from file                 | Input          | CubeInput                        |            |          |          | 
 | Delay row                              | Utility        | Delay                            | Y           | Y         |          | 
-| Delete                                 | Output         | Delete                           |            |          |          | 
+| Delete                                 | Output         | Delete                           | Y           | Y         |          | 
 | Detect empty stream                    | Flow           | DetectEmptyStream                |            |          |          | 
-| Dimension lookup/update                | Data Warehouse | DimensionLookup                  |            |          |          | 
+| Dimension lookup/update                | Data Warehouse | DimensionLookup                  | Y           | Y         |          | 
 | Dummy (do nothing)                     | Flow           | Dummy                            |            |          |          | 
 | Dynamic SQL row                        | Lookup         | DynamicSQLRow                    |            |          |          | 
 | Edi to XML                             | Utility        | TypeExitEdi2XmlStep              | Y           | Y         |          | 
@@ -183,7 +183,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Set field value to a constant          | Transform      | SetValueConstant                 | Y           | Y         |          | 
 | Set files in result                    | Job            | FilesToResult                    |            |          |          | 
 | Set Session Variables                  | BA Server      | SetSessionVariableStep           |            |          |          | 
-| Set Variables                          | Job            | SetVariable                      |            |          |          | 
+| Set Variables                          | Job            | SetVariable                      | Y           | Y         |          | 
 | SFTP Put                               | Experimental   |                                  |            |          |          | 
 | Simple Mapping                         | Mapping        | SimpleMapping                    |            |          |          | 
 | Single Threader                        | Flow           | SingleThreader                   |            |          |          | 
@@ -216,7 +216,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Unique rows                            | Transform      | Unique                           | Y           | Y         |          | 
 | Unique rows (HashSet)                  | Transform      | UniqueRowsByHashSet              | Y           | Y         |          | 
 | Univariate Statistics                  | Statistics     | UnivariateStats                  |            |          |          | 
-| Update                                 | Output         | Update                           |            |          |          | 
+| Update                                 | Output         | Update                           | Y           | Y         |          | 
 | User Defined Java Class                | Scripting      | UserDefinedJavaClass             | Y           | Y         |          | 
 | User Defined Java Expression           | Scripting      | Janino                           | Y           | Y         |          | 
 | Value Mapper                           | Transform      | ValueMapper                      | Y           | Y         |          | 

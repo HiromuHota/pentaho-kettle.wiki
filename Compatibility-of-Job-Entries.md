@@ -24,9 +24,9 @@ The list of standard job entries here is the same as the one in [here](http://wi
 | Copy Files                            | File management | COPY\_FILES                          |            |          |          | 
 | Copy or Move result filenames         | File management | COPY\_MOVE\_RESULT\_FILENAMES          |            |          |          | 
 | Create a folder                       | File management | CREATE\_FOLDER                       |            |          |          | 
-| Create file                           | File management | CREATE\_FILE                         |            |          |          | 
+| Create file                           | File management | CREATE\_FILE                         | Y           | Y         |          | 
 | Decrypt files with PGP                | File encryption | PGP\_DECRYPT\_FILES                   |            |          |          | 
-| Delete file                           | File management | DELETE\_FILE                         |            |          |          | 
+| Delete file                           | File management | DELETE\_FILE                         | Y           | Y         |          | 
 | Delete filenames from result          | File management | DELETE\_RESULT\_FILENAMES             |            |          |          | 
 | Delete files                          | File management | DELETE\_FILES                        |            |          |          | 
 | Delete folders                        | File management | DELETE\_FOLDERS                      |            |          |          | 
@@ -50,8 +50,8 @@ The list of standard job entries here is the same as the one in [here](http://wi
 | HL7 MLLP Acknowledge                  | Utility         |                                     |            |          |          | 
 | HL7 MLLP Input                        | Utility         |                                     |            |          |          | 
 | HTTP                                  | File management | HTTP                                |            |          |          | 
-| JavaScript                            | Scripting       | EVAL                                |            |          |          | 
-| Job                                   | General         | JOB                                 |            |          |          | 
+| JavaScript                            | Scripting       | EVAL                                | Y           | Y         |          | 
+| Job                                   | General         | JOB                                 | Y           | Y         |          | 
 | Mail                                  | Mail            | MAIL                                |            |          |          | 
 | Mail validator                        | Mail            | JobCategory.Category.Mail\_VALIDATOR |            |          |          | 
 | Move Files                            | File management | MOVE\_FILES                          |            |          |          | 
@@ -69,25 +69,25 @@ The list of standard job entries here is the same as the one in [here](http://wi
 | Send Nagios passive check             | Utility         | SEND\_NAGIOS\_PASSIVE\_CHECK           |            |          |          | 
 | Send SNMP trap                        | Utility         | SNMP\_TRAP                           |            |          |          | 
 | Set variables                         | General         | SET\_VARIABLES                       |            |          |          | 
-| Shell                                 | Scripting       | SHELL                               |            |          |          | 
+| Shell                                 | Scripting       | SHELL                               | Y           | Y         |          | 
 | Simple evaluation                     | Conditions      | SIMPLE\_EVAL                         |            |          |          | 
-| SQL                                   | Scripting       | SQL                                 |            |          |          | 
+| SQL                                   | Scripting       | SQL                                 | Y           | Y         |          | 
 | Sqoop Export                          | Big Data        | SqoopExport                         |            |          |          | 
 | Sqoop Import                          | Big Data        | SqoopImport                         |            |          |          | 
 | Start                                 | General         | START (internal: SPECIAL)           | Y           | Y         |          | 
 | Start a PDI Cluster on YARN           | Big Data        | StartYarnKettleCluster              |            |          |          | 
 | Stop a PDI Cluster on YARN            | Big Data        | StopYarnKettleCluster               |            |          |          | 
 | Success                               | General         | SUCCESS                             | Y           | Y         |          | 
-| Table exists                          | Conditions      | TABLE\_EXISTS                        |            |          |          | 
+| Table exists                          | Conditions      | TABLE\_EXISTS                        | Y           | Y         |          | 
 | Talend Job Execution                  | Utility         | TALEND\_JOB\_EXEC                     |            |          |          | 
 | Telnet a file                         | File transfer   | TELNET                              |            |          |          | 
-| Transformation                        | General         | TRANS                               |            |          |          | 
+| Transformation                        | General         | TRANS                               | Y           | Y         |          | 
 | Truncate tables                       | Utility         | TRUNCATE\_TABLES                     |            |          |          | 
 | Unzip file                            | File management | UNZIP                               |            |          |          | 
 | Upload files to FTPS                  | File transfer   | FTPS\_PUT                            |            |          |          | 
 | Verify file signature with PGP        | File encryption | PGP\_VERIFY\_FILES                    |            |          |          | 
-| Wait for                              | Conditions      | DELAY                               |            |          |          | 
-| Wait for file                         | File management | WAIT\_FOR\_FILE                       |            |          |          | 
+| Wait for                              | Conditions      | DELAY                               | Y           | Y         |          | 
+| Wait for file                         | File management | WAIT\_FOR\_FILE                       | Y           | Y         |          | 
 | Wait for SQL                          | Utility         | WAIT\_FOR\_SQL                        |            |          |          | 
 | Write to file                         | File management | WRITE\_TO\_FILE                       |            |          |          | 
 | Write To Log                          | Utility         | WRITE\_TO\_LOG                        |            |          |          | 
