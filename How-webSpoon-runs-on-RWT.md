@@ -1,10 +1,14 @@
 # webSpoon &#8776; Spoon - SWT + RWT
 
 RWT (RAP Widget Toolkit) is a web alternative to SWT and “largely” implements SWT APIs, meaning Spoon can become a web app with most of the source code intact.
-Note that RWT refers only to this widget toolkit, while RAP (Remote Application Platform) refers to the whole project, including its ports of JFace, Workbench, etc.The notable differences between SWT and RWT are
+Note that RWT refers only to this widget toolkit, while RAP (Remote Application Platform) refers to the whole project, including its ports of JFace, Workbench, etc.
+The notable differences between SWT and RWT are
 
-- Unimplemented SWT APIs (e.g., a part of GC, some Mouse events)- RWT-specific APIs (e.g., multi-user environment, file up/download)
-- Lifecycle of application and UI sessionsBecause of these differences, the source code of Spoon have to be modified to run on RWT.
+- Unimplemented SWT APIs (e.g., a part of GC, some Mouse events)
+- RWT-specific APIs (e.g., multi-user environment, file up/download)
+- Lifecycle of application and UI sessions
+
+Because of these differences, the source code of Spoon have to be modified to run on RWT.
 ![Architecture](images/webSpoon_arch.png)
 *Architecture (image adapted from https://angelozerr.wordpress.com/2011/05/24/rap_step5/)*
 
@@ -14,7 +18,9 @@ RWT does not cover all the SWT APIs because it's hard or impossible to implement
 Thus, there are APIs that Spoon relies on but not implemented in RWT.
 If this is the case, one of the following countermeasures was taken.
 
-- Modify (web)Spoon (e.g., canvas drawing using GC, Mouse event handling)- Partially implement APIs (e.g., StyledText)- Fully implement APIs (none so far)
+- Modify (web)Spoon (e.g., canvas drawing using GC, Mouse event handling)
+- Partially implement APIs (e.g., StyledText)
+- Fully implement APIs (none so far)
 
 # RWT-specific APIs
 
