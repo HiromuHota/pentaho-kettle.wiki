@@ -78,10 +78,10 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Greenplum Load                         | Bulk loading   | GPLoad                           |            |          |          | 
 | Group by                               | Statistics     | GroupBy                          | Y           | Y         |          | 
 | GZIP CSV Input                         | Input          | ParallelGzipCsvInput             |            |          |          | 
-| Hadoop File Input                      | Big Data       | HadoopFileInputPlugin            | Y           | Y         | &ast;1         | 
-| Hadoop File Output                     | Big Data       | HadoopFileOutputPlugin           | Y           | Y         | &ast;1         | 
-| HBase input                            | Big Data       | HbaseInput                       | Y           | Y         | &ast;1         | 
-| HBase output                           | Big Data       | HbaseOutput                      | Y           | Y         | &ast;1         | 
+| Hadoop File Input                      | Big Data       | HadoopFileInputPlugin            | Y           | Y         | \*1         | 
+| Hadoop File Output                     | Big Data       | HadoopFileOutputPlugin           | Y           | Y         | \*1         | 
+| HBase input                            | Big Data       | HbaseInput                       | Y           | Y         | \*1         | 
+| HBase output                           | Big Data       | HbaseOutput                      | Y           | Y         | \*1         | 
 | HBase Row Decoder                      | Big Data       | HBaseRowDecoder                  |            |          |          | 
 | HL7 Input                              | Input          | HL7Input                         | Y           | Y         |          | 
 | HTTP client                            | Lookup         | HTTP                             | Y           | Y         |          | 
@@ -112,8 +112,8 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Mapping (sub-transformation)           | Mapping        | Mapping                          |            |          |          | 
 | Mapping input specification            | Mapping        | MappingInput                     |            |          |          | 
 | Mapping output specification           | Mapping        | MappingOutput                    |            |          |          | 
-| MapReduce Input                        | Big Data       | HadoopEnterPlugin                | Y           | Y         | &ast;1         | 
-| MapReduce Output                       | Big Data       | HadoopExitPlugin                 | Y           | Y         | &ast;1         | 
+| MapReduce Input                        | Big Data       | HadoopEnterPlugin                | Y           | Y         | \*1         | 
+| MapReduce Output                       | Big Data       | HadoopExitPlugin                 | Y           | Y         | \*1         | 
 | MaxMind GeoIP Lookup                   | Lookup         | MaxMindGeoIPLookup               |            |          |          | 
 | Memory Group by                        | Statistics     | MemoryGroupBy                    | Y           | Y         |          | 
 | Merge Join                             | Joins          | MergeJoin                        | Y           | Y         |          | 
@@ -233,7 +233,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Yaml Input                             | Input          | YamlInput                        | Y           | Y         |          | 
 | Zip File                               | Utility        | ZipFile                          |            |          |          | 
 
-&ast;1: Tested with a locally deployed Cloudera quickstart VM (5.8)
+\*1: Tested with a locally deployed Cloudera quickstart VM (5.8)
 
 # Non-standard steps
 
