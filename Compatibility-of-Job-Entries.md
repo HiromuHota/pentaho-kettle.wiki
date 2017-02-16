@@ -45,7 +45,7 @@ The list of standard job entries here is the same as the one in [here](http://wi
 | Get a file with FTPS                  | File transfer   | FTPS\_GET                            |            |          |          | 
 | Get a file with SFTP                  | File transfer   | SFTP                                |            |          |          | 
 | Get mails (POP3/IMAP)                 | Mail            | GET\_POP                             |            |          |          | 
-| Hadoop Copy Files                     | Big Data        |                                     |            |          |          | 
+| Hadoop Copy Files                     | Big Data        |                                     | Y           | Y         | &ast;1        | 
 | Hadoop job executor                   | Big Data        | HadoopJobExecutorPlugin             |            |          |          | 
 | HL7 MLLP Acknowledge                  | Utility         |                                     |            |          |          | 
 | HL7 MLLP Input                        | Utility         |                                     |            |          |          | 
@@ -59,7 +59,7 @@ The list of standard job entries here is the same as the one in [here](http://wi
 | Oozie Job Executor                    | Big Data        |                                     |            |          |          | 
 | Palo Cube Create                      | Palo            | PALO\_CUBE\_CREATE                    |            |          |          | 
 | Palo Cube Delete                      | Palo            | PALO\_CUBE\_DELETE                    |            |          |          | 
-| Pentaho MapReduce                     | Big Data        | HadoopTransJobExecutorPlugin        |            |          |          | 
+| Pentaho MapReduce                     | Big Data        | HadoopTransJobExecutorPlugin        | Y           | Y         | &ast;1         | 
 | Pig Script Executor                   | Big Data        | HadoopPigScriptExecutorPlugin       |            |          |          | 
 | Ping a host                           | Utility         | PING                                |            |          |          | 
 | Put a file with FTP                   | File transfer   | FTP\_PUT                             |            |          |          | 
@@ -94,3 +94,5 @@ The list of standard job entries here is the same as the one in [here](http://wi
 | XSD Validator                         | XML             | XSD\_VALIDATOR                       |            |          |          | 
 | XSL Transformation                    | XML             | XSLT                                |            |          |          | 
 | Zip file                              | File management | ZIP\_FILE                            |            |          |          | 
+
+&ast;1: Tested with a locally deployed Cloudera quickstart VM (5.8)
