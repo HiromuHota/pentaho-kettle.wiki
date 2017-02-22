@@ -31,9 +31,9 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Concat Fields                          | Transform      | ConcatFields                     | Y           | Y         |          | 
 | Copy rows to result                    | Job            | RowsToResult                     | Y           | Y         |          | 
 | CouchDB Input                          | Big Data       | CouchDbInput                     |            |          |          | 
-| Credit card validator                  | Validation     | CreditCardValidator              |            |          |          | 
+| Credit card validator                  | Validation     | CreditCardValidator              | Y           | Y         |          | 
 | CSV file input                         | Input          | CsvInput                         | Y           | Y         |          | 
-| Data Grid                              | Input          | DataGrid                         |            |          |          | 
+| Data Grid                              | Input          | DataGrid                         | Y           | Y         |          | 
 | Data Validator                         | Validation     | Validator                        | Y           | Y         |          | 
 | Database join                          | Lookup         | DBJoin                           |            |          |          | 
 | Database lookup                        | Lookup         | DBLookup                         |            |          |          | 
@@ -42,23 +42,23 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Delete                                 | Output         | Delete                           | Y           | Y         |          | 
 | Detect empty stream                    | Flow           | DetectEmptyStream                |            |          |          | 
 | Dimension lookup/update                | Data Warehouse | DimensionLookup                  | Y           | Y         |          | 
-| Dummy (do nothing)                     | Flow           | Dummy                            |            |          |          | 
+| Dummy (do nothing)                     | Flow           | Dummy                            | Y           | Y         |          | 
 | Dynamic SQL row                        | Lookup         | DynamicSQLRow                    |            |          |          | 
 | Edi to XML                             | Utility        | TypeExitEdi2XmlStep              | Y           | Y         |          | 
 | ElasticSearch Bulk Insert              | Bulk loading   | ElasticSearchBulk                |            |          |          | 
 | Email messages input                   | Input          | MailInput                        |            |          |          | 
 | ESRI Shapefile Reader                  | Input          | ShapeFileReader                  |            |          |          | 
-| ETL Metadata Injection                 | Flow           | MetaInject                       |            |          |          | 
+| ETL Metadata Injection                 | Flow           | MetaInject                       | Y           | Y         |          | 
 | Execute a process                      | Utility        | ExecProcess                      |            |          |          | 
 | Execute row SQL script                 | Scripting      | ExecSQLRow                       |            |          |          | 
 | Execute SQL script                     | Scripting      | ExecSQL                          |            |          |          | 
 | File exists                            | Lookup         | FileExists                       | Y           | Y         |          | 
 | Filter Rows                            | Flow           | FilterRows                       | Y           | Y (0.6.1.5+)        |          | 
 | Fixed file input                       | Input          | FixedInput                       | Y           | Y (0.6.1.6+)        | "Finish" button is mis-labled as "Next"         | 
-| Formula                                | Scripting      | Formula                          |            |          |          | 
+| Formula                                | Scripting      | Formula                          | Y           | Y         |          | 
 | Fuzzy match                            | Lookup         | FuzzyMatch                       | Y           | Y         |          | 
 | Generate random credit card numbers    | Input          | RandomCCNumberGenerator          | Y           | Y         |          | 
-| Generate random value                  | Input          | RandomValue                      |            |          |          | 
+| Generate random value                  | Input          | RandomValue                      | Y           | Y         |          | 
 | Generate Rows                          | Input          | RowGenerator                     | Y           | Y         | OK button disappears sometimes.         | 
 | Get data from XML                      | Input          | getXMLData                       | Y           | Y         |          | 
 | Get File Names                         | Input          | GetFileNames                     | Y           | Y         |          | 
@@ -68,7 +68,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Get repository names                   | Input          | GetRepositoryNames               |            |          |          | 
 | Get rows from result                   | Job            | RowsFromResult                   |            |          |          | 
 | Get Session Variables                  | BA Server      | GetSessionVariableStep           |            |          |          | 
-| Get SubFolder names                    | Input          | GetSubFolders                    |            |          |          | 
+| Get SubFolder names                    | Input          | GetSubFolders                    | Y           | Y         |          | 
 | Get System Info                        | Input          | SystemInfo                       | Y           | Y         |          | 
 | Get table names                        | Input          | GetTableNames                    |            |          |          | 
 | Get Variables                          | Job            | GetVariable                      |            |          |          | 
@@ -160,7 +160,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Row Normaliser                         | Transform      | Normaliser                       | Y           | Y         |          | 
 | RSS Input                              | Input          | RssInput                         |            |          |          | 
 | RSS Output                             | Output         | RssOutput                        |            |          |          | 
-| Rule Executor                          | Scripting      | RuleExecutor                     |            |          |          | 
+| Rule Executor                          | Scripting      | RuleExecutor                     | Y           | Y         |          | 
 | Rule Accumulator                       | Scripting      | RuleAccumulator                  | Y           | Y         |          | 
 | Run SSH commands                       | Utility        | SSH                              |            |          |          | 
 | S3 CSV Input                           | Input          | S3CSVINPUT                       |            |          |          | 
@@ -241,5 +241,7 @@ Non-standard steps include, but not limited to, those in the marketplace.
 
 | Name                                   | Category       | ID                               | Executable | Editable | Comments | 
 |----------------------------------------|----------------|----------------------------------|------------|----------|----------| 
+| Apache Kafka Consumer                                  | Input           | KafkaConsumer                            | Y           | Y         |          | 
+| Apache Kafka Producer                                  | Output           | KafkaProducer                            | Y           | Y         |          |
 | MQTT Subscriber                                  | Input           | MQTTSubscriberMeta                            | Y           | Y         |          | 
 | MQTT Publisher                                  | Output           | MQTTPublisherMeta                            | Y           | Y         |          | 
