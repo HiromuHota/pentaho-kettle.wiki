@@ -1,3 +1,6 @@
+![Secure webSpoon](images/Secure_webSpoon.png)
+*Reference architecture of secure webSpoon*
+
 # Secure communication (HTTPS)
 
 HTTPS can be configured in Tomcat/Jetty.
@@ -11,15 +14,20 @@ It is still needed to investigate exactly how to integrate the Pentaho's authent
 
 # File access control
 
-## Restrict access to the file system of the server
+## Restrict access to the local files, and use files in a file server instead
 
-As some users have already noticed, webSpoon users can browse the file system of the server and can access files/directories that can be accessible by the user who runs webSpoon.
+As some users have already noticed, webSpoon users can browse the file system of the server and can access files/directories that are accessible by the user who runs webSpoon.
 For example, if the root user runs webSpoon, webSpoon users can read/write all files of the server.
+This also means that all webSpoon users gain the same access privileges.
 
-Immediate solutions for this issue are
+An immediate solution for this issue is to restrict access to the local files by
 
 * Containerize webSpoon (e.g., Docker) and isolate from the outside
 * Run webSpoon in a chrooted Tomcat
+
+In addition, it is recommended to use files in a file server such as SFTP for data inputs/outputs.
+You can use [VFS](https://help.pentaho.com/Documentation/6.1/0L0/0Y0/030/050/010/000) to access those files.
+There are many supported file systems: SFTP, HTTPS, WebDAV; and some of them have a user authentication mechanism.
 
 ## Access control to Kettle files
 
