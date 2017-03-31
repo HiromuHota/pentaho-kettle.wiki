@@ -14,7 +14,7 @@ These are the rough steps:
 1. Choose "Docker" as a Platform
 2. Upload [Dockerrun.aws.json](https://raw.githubusercontent.com/HiromuHota/webspoon-docker/master/Dockerrun.aws.json) as an application code
 3. Click "Configure more options" instead of "Create application", and choose "High Availability" from the Configuration presets
-4. Change EC2 instance type from "t1.micro" to "t2.micro" or a larger instance type
+4. Change EC2 instance type from "t1.micro" to "t2.small" or a larger instance type
 4. Wait until your application and environment are created, which will take a few minutes
 5. Enable session stickiness
 
