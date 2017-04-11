@@ -7,7 +7,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Add a checksum                         | Transform      | CheckSum                         | Y           | Y         |          | 
 | Add constants                          | Transform      | Constant                         | Y           | Y         |          | 
 | Add sequence                           | Transform      | Sequence                         | Y           | Y         |          | 
-| Add value fields changing sequence     | Transform      | FieldsChangeSequence             |            |          |          | 
+| Add value fields changing sequence     | Transform      | FieldsChangeSequence             | Y           | Y         |          | 
 | Add XML                                | Transform      | AddXML                           | Y           | Y         |          | 
 | Analytic Query                         | Statistics     | AnalyticQuery                    | Y           | Y         |          | 
 | Append streams                         | Flow           | Append                           | Y           | Y         |          | 
@@ -59,7 +59,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Fuzzy match                            | Lookup         | FuzzyMatch                       | Y           | Y         |          | 
 | Generate random credit card numbers    | Input          | RandomCCNumberGenerator          | Y           | Y         |          | 
 | Generate random value                  | Input          | RandomValue                      | Y           | Y         |          | 
-| Generate Rows                          | Input          | RowGenerator                     | Y           | Y         | OK button disappears sometimes.         | 
+| Generate Rows                          | Input          | RowGenerator                     | Y           | Y         |          | 
 | Get data from XML                      | Input          | getXMLData                       | Y           | Y         |          | 
 | Get File Names                         | Input          | GetFileNames                     | Y           | Y         |          | 
 | Get files from result                  | Job            | FilesFromResult                  |            |          |          | 
@@ -124,7 +124,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Microsoft Excel Input                  | Input          | ExcelInput                       | Y           | Y         |          | 
 | Microsoft Excel Output                 | Output         | ExcelOutput                      | Y           | Y         |          | 
 | Microsoft Excel Writer                 | Output         | TypeExitExcelWriterStep          |            |          |          | 
-| Modified Java Script Value             | Scripting      | ScriptValueMod                   | Y           | N         | Can't open dialog in some condition.         | 
+| Modified Java Script Value             | Scripting      | ScriptValueMod                   | Y           | Y (0.7.0.9+)         |          | 
 | Mondrian Input                         | Input          | MondrianInput                    |            |          |          | 
 | MonetDB Agile Mart                     | Agile          |                                  |            |          |          | 
 | MonetDB Bulk Loader                    | Bulk loading   | MonetDBBulkLoader                |            |          |          | 
@@ -153,7 +153,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | R script executor                      | Statistics     | RScriptExecutor                  |            |          |          | 
 | Regex Evaluation                       | Scripting      | RegexEval                        | Y           | Y         |          | 
 | Replace in string                      | Transform      | ReplaceString                    | Y           | Y         |          | 
-| Reservoir Sampling                     | Statistics     | ReservoirSampling                |            |          |          | 
+| Reservoir Sampling                     | Statistics     | ReservoirSampling                | Y           | Y         |          | 
 | REST Client                            | Lookup         | Rest                             |            |          |          | 
 | Row denormaliser                       | Transform      | Denormaliser                     | Y           | Y         |          | 
 | Row flattener                          | Transform      | Flattener                        |            |          |          | 
@@ -163,15 +163,15 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Rule Executor                          | Scripting      | RuleExecutor                     | Y           | Y         |          | 
 | Rule Accumulator                       | Scripting      | RuleAccumulator                  | Y           | Y         |          | 
 | Run SSH commands                       | Utility        | SSH                              |            |          |          | 
-| S3 CSV Input                           | Input          | S3CSVINPUT                       |            |          |          | 
-| S3 File Output                         | Output         | S3FileOutputPlugin               |            |          |          | 
+| S3 CSV Input                           | Input          | S3CSVINPUT                       | Y           | Y         |          | 
+| S3 File Output                         | Output         | S3FileOutputPlugin               | Y           | Y         |          | 
 | SAP HANA Bulk Loader                   | Bulk loading   | HanaBulkLoader                   |            |          |          | 
 | Salesforce Delete                      | Output         | SalesforceDelete                 |            |          |          | 
 | Salesforce Input                       | Input          | SalesforceInput                  |            |          |          | 
 | Salesforce Insert                      | Output         | SalesforceInsert                 |            |          |          | 
 | Salesforce Update                      | Output         | SalesforceUpdate                 |            |          |          | 
 | Salesforce Upsert                      | Output         | SalesforceUpsert                 |            |          |          | 
-| Sample rows                            | Statistics     | SampleRows                       |            |          |          | 
+| Sample rows                            | Statistics     | SampleRows                       | Y           | Y         |          | 
 | SAP Input                              | Input          | SapInput                         |            |          |          | 
 | SAS Input                              | Input          | SASInput                         |            |          |          | 
 | Script                                 | Experimental   |                                  |            |          |          | 
