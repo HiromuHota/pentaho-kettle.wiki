@@ -109,9 +109,9 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | LucidDB Streaming Loader               | Bulk loading   | LucidDBStreamingLoader           |            |          |          | 
 | Mail                                   | Utility        | Mail                             |            |          |          | 
 | Mail Validator                         | Validation     | MailValidator                    |            |          |          | 
-| Mapping (sub-transformation)           | Mapping        | Mapping                          |            |          |          | 
-| Mapping input specification            | Mapping        | MappingInput                     |            |          |          | 
-| Mapping output specification           | Mapping        | MappingOutput                    |            |          |          | 
+| Mapping (sub-transformation)           | Mapping        | Mapping                          | Y           | Y         |          | 
+| Mapping input specification            | Mapping        | MappingInput                     | Y           | Y         |          | 
+| Mapping output specification           | Mapping        | MappingOutput                    | Y           | Y         |          | 
 | MapReduce Input                        | Big Data       | HadoopEnterPlugin                | Y           | Y         | \*1         | 
 | MapReduce Output                       | Big Data       | HadoopExitPlugin                 | Y           | Y         | \*1         | 
 | MaxMind GeoIP Lookup                   | Lookup         | MaxMindGeoIPLookup               |            |          |          | 
