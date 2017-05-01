@@ -8,22 +8,20 @@ Anyone can edit this wiki, so contributions are very welcome!
 
 ## Working with Kettle files
 
-As of ver. 0.0.0.3, the menu items regarding Kettle files behave as follows:
+As of ver. 0.7.0.9 (not released as of writing), the menu items regarding Kettle files behave as follows:
 
-| Item | When connected to Repository | When disconnected from Repository |
+| Item | When connected to a Repository | When disconnected from a Repository |
 |---|---|---|
-| Open... | **Open file in Repository** | Upload file to a random file path |
-| Open URL | **Open file in VFS** | **Open file in VFS** |
-| Save | **Save file in Repository** | Overwrite file when exists, otherwise save file to a random file path |
-| Save as... | **Save file in Repository** | Save file to another random file path |
-| Save as (VFS)... | **Save file in VFS** | **Save file in VFS** |
-| Export Repository... | Export files to a random file path (of remote server) | N/A |
-| Import Repository... | **Import file to Repository** | N/A |
-
-Those in bold fonts work as expected, but those in normal do not.
-Thus, it is strongly recommended to use webSpoon with a Repository (can be Pentaho Repository, Kettle Database Repository, or Kettle File Repository), otherwise opening/saving files does not function as you would expect.
-The steps to connect to a Repository is described [here](https://help.pentaho.com/Documentation/6.1/0J0/0C0/015) and [here](https://help.pentaho.com/Documentation/6.1/0L0/0Y0/040).
-
+| File > Open... | Open a trans/job from a Repository | Upload a trans/job |
+| File > Open URL | Open a trans/job from VFS | Open a trans/job file from VFS |
+| File > Save | Save a trans/job to a Repository | Overwrite a trans/job when exists, otherwise download it |
+| File > Save as... | Save a trans/job to a Repository | Download a trans/job |
+| File > Save as (VFS)... | Save a trans/job to VFS | Save a trans/job to VFS |
+| File > Import from an XML file | Upload a trans/job | Upload a trans/job |
+| File > Export > To XML... | Download a trans/job | Download a trans/job |
+| File > Export > Linked Resources to XML... | Download a trans/job(s) as a zip file | Download a trans/job(s) as a zip file |
+| Tools > Repository > Export Repository... | Export content from a Repository | N/A |
+| Tools > Repository > Import Repository... | Import an exported (XML) file to a Repository | N/A |
 
 # Common problems, known bugs, pitfalls and workarounds
 
