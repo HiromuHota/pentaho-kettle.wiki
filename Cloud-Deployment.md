@@ -41,3 +41,6 @@ These are the rough steps:
 
 ![Session stickiness](images/AWS_EB_8.png)
 *Enable session stickiness*
+
+![Set JAVA options](images/AWS_EB_9.png)
+*Click Configuration > Software Configuration, then set JAVA_OPTS as "-Xms1024m -Xmx2048m"*
