@@ -243,5 +243,6 @@ Non-standard steps include, but not limited to, those in the marketplace.
 |----------------------------------------|----------------|----------------------------------|------------|----------|----------| 
 | Apache Kafka Consumer                                  | Input           | KafkaConsumer                            | Y           | Y         |          | 
 | Apache Kafka Producer                                  | Output           | KafkaProducer                            | Y           | Y         |          |
+| CPython Script Executor                                  | Statistics           | CPythonScriptExecutor                            | Y*           | Y         | Cannot make a plot          | 
 | MQTT Subscriber                                  | Input           | MQTTSubscriberMeta                            | Y           | Y         |          | 
 | MQTT Publisher                                  | Output           | MQTTPublisherMeta                            | Y           | Y         |          | 
