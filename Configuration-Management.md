@@ -12,16 +12,17 @@ I don't know if `$HOME/.pentaho` is application-wide configuration or user-speci
 
 # What is currenly managed?
 
-According to the [official help](https://help.pentaho.com/Documentation/6.1/0P0/180/Other_Issues/000), the following files in `$HOME/.kettle` manage user-specific configuration.
+According to the [official help](https://help.pentaho.com/Documentation/7.1/0P0/Managing_the_Pentaho_Server/Change_the_PDI_Home_Directory_Location) and observations, the following files in `$HOME/.kettle` manage user-specific configuration.
 
 | Item  | Description  |
 |---|---|
-| kettle.properties  | Default properties file for variables  |
-| shared.xml  | Default shared objects file  |
+| kettle.properties  | Main PDI properties file; contains global variables for low-level PDI settings  |
+| shared.xml  | Shared objects file  |
 | db.cache  | The database cache for metadata  |
-| repositories.xml  | The local repositories file  |
-| .spoonrc  | User interface settings, last opened transformation/job  |
-| .languageChoice  | User language (delete to revert language)  |
+| repositories.xml  | Connection details for PDI database or solution repositories  |
+| .spoonrc  | User interface settings, including the last opened transformation/job  |
+| .languageChoice  | Default language for the PDI client tool |
+| xulSettings.properties | Not documented |
 
 # How should they be managed?
 
@@ -42,6 +43,8 @@ The table below shows what each role is required to do.
 
 # Current status
 
+<del>
 I will choose the cookie method because of no management task for admin-user and fair amount of developments.
 It will be developed in a separate branch `webspoon-6.1_cookie` for a while.
+</del>
 Any feedback will be welcomed!
