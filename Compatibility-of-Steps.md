@@ -220,7 +220,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | User Defined Java Class                | Scripting      | UserDefinedJavaClass             | Y           | Y         |          | 
 | User Defined Java Expression           | Scripting      | Janino                           | Y           | Y         |          | 
 | Value Mapper                           | Transform      | ValueMapper                      | Y           | Y         |          | 
-| Vertica Bulk Loader                    | Bulk loading   | VerticaBulkLoader                |            |          |          | 
+| Vertica Bulk Loader                    | Bulk loading   | VerticaBulkLoader                | Y           | Y         |          | 
 | Web services lookup                    | Lookup         | WebServiceLookup                 | Y           | Y         |          | 
 | Knowledge Flow                         | Data Mining    | KF                               |            |          |          | 
 | Write to log                           | Utility        | WriteToLog                       |            |          |          | 
