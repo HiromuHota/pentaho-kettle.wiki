@@ -246,3 +246,4 @@ Non-standard steps include, but not limited to, those in the marketplace.
 | CPython Script Executor                                  | Statistics           | CPythonScriptExecutor                            | Y*           | Y         | Cannot make a plot          | 
 | MQTT Subscriber                                  | Input           | MQTTSubscriberMeta                            | Y           | Y         |          | 
 | MQTT Publisher                                  | Output           | MQTTPublisherMeta                            | Y           | Y         |          | 
+| PRScript                                  | Scripting           | Execute R Script                            | Y           | Y         | PRScript: 0.0.4, R: 3.1.1, rJava: 0.9-8, webSpoon: 0.7.1.9, openjdk: 1.8.0_131         | 
