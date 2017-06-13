@@ -15,7 +15,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Automatic Documentation Output         | Output         | AutoDoc                          | Y           | Y         |          | 
 | Avro input                             | Input          | AvroInput                        |            |          |          | 
 | Block this step until steps finish     | Flow           | BlockUntilStepsFinish            | Y           | Y         |          | 
-| Blocking Step                          | Flow           | BlockingStep                     |            |          |          | 
+| Blocking Step                          | Flow           | BlockingStep                     | Y           | Y         |          | 
 | Calculator                             | Transform      | Calculator                       | Y           | Y         |          | 
 | Call DB Procedure                      | Lookup         | DBProc                           |            |          |          | 
 | Call Endpoint                          | BA Server      | CallEndpointStep                 |            |          |          | 
@@ -24,7 +24,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Cassandra output                       | Big Data       | CassandraOutput                  |            |          |          | 
 | Check if a column exists               | Lookup         | ColumnExists                     | Y           | Y         |          | 
 | Check if file is locked                | Lookup         | FileLocked                       |            |          |          | 
-| Check if webservice is available       | Lookup         | WebServiceAvailable              |            |          |          | 
+| Check if webservice is available       | Lookup         | WebServiceAvailable              | Y           | Y         |          | 
 | Clone row                              | Utility        | CloneRow                         | Y           | Y         |          | 
 | Closure Generator                      | Transform      | ClosureGenerator                 | Y           | Y         |          | 
 | Combination lookup/update              | Data Warehouse | CombinationLookup                | Y           | Y         |          | 
@@ -49,7 +49,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Email messages input                   | Input          | MailInput                        |            |          |          | 
 | ESRI Shapefile Reader                  | Input          | ShapeFileReader                  |            |          |          | 
 | ETL Metadata Injection                 | Flow           | MetaInject                       | Y           | Y         |          | 
-| Execute a process                      | Utility        | ExecProcess                      |            |          |          | 
+| Execute a process                      | Utility        | ExecProcess                      | Y           | Y         |          | 
 | Execute row SQL script                 | Scripting      | ExecSQLRow                       |            |          |          | 
 | Execute SQL script                     | Scripting      | ExecSQL                          |            |          |          | 
 | File exists                            | Lookup         | FileExists                       | Y           | Y         |          | 
@@ -63,14 +63,14 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Get data from XML                      | Input          | getXMLData                       | Y           | Y         |          | 
 | Get File Names                         | Input          | GetFileNames                     | Y           | Y         |          | 
 | Get files from result                  | Job            | FilesFromResult                  |            |          |          | 
-| Get Files Rows Count                   | Input          | GetFilesRowsCount                |            |          |          | 
+| Get Files Rows Count                   | Input          | GetFilesRowsCount                | Y           | Y         |          | 
 | Get ID from slave server               | Transform      | GetSlaveSequence                 |            |          |          | 
-| Get repository names                   | Input          | GetRepositoryNames               |            |          |          | 
+| Get repository names                   | Input          | GetRepositoryNames               | Y           | Y         |          | 
 | Get rows from result                   | Job            | RowsFromResult                   |            |          |          | 
 | Get Session Variables                  | BA Server      | GetSessionVariableStep           |            |          |          | 
 | Get SubFolder names                    | Input          | GetSubFolders                    | Y           | Y         |          | 
 | Get System Info                        | Input          | SystemInfo                       | Y           | Y         |          | 
-| Get table names                        | Input          | GetTableNames                    |            |          |          | 
+| Get table names                        | Input          | GetTableNames                    | Y           | Y         |          | 
 | Get Variables                          | Job            | GetVariable                      |            |          |          | 
 | Google Analytics                       | Input          | TypeExitGoogleAnalyticsInputStep |            |          |          | 
 | Google Docs Input                      | Input          |                                  |            |          |          | 
@@ -88,8 +88,8 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | HTTP Post                              | Lookup         | HTTPPOST                         | Y           | Y         |          | 
 | IBM Websphere MQ Consumer              | Input          | MQInput                          |            |          |          | 
 | IBM Websphere MQ Producer              | Output         | MQOutput                         |            |          |          | 
-| Identify last row in a stream          | Flow           | DetectLastRow                    |            |          |          | 
-| If field value is null                 | Utility        | IfNull                           |            |          |          | 
+| Identify last row in a stream          | Flow           | DetectLastRow                    | Y           | Y         |          | 
+| If field value is null                 | Utility        | IfNull                           | Y           | Y         |          | 
 | Infobright Loader                      | Bulk loading   | InfobrightOutput                 |            |          |          | 
 | Ingres VectorWise Bulk Loader          | Bulk loading   | VectorWiseBulkLoader             |            |          |          | 
 | Injector                               | Inline         | Injector                         |            |          |          | 
@@ -132,7 +132,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | MongoDB Output                         | Big Data       | MongoDbOutput                    | Y           | Y         |          | 
 | Multiway Merge Join                    | Joins          | MultiwayMergeJoin                |            |          |          | 
 | MySQL Bulk Loader                      | Bulk loading   | MySQLBulkLoader                  |            |          |          | 
-| Null if...                             | Utility        | NullIf                           |            |          |          | 
+| Null if...                             | Utility        | NullIf                           | Y           | Y         |          | 
 | Number range                           | Transform      | NumberRange                      | Y           | Y         |          | 
 | OLAP Input                             | Input          | OlapInput                        |            |          |          | 
 | OpenERP Object Delete                  | Delete         | OpenERPObjectDelete              |            |          |          | 
@@ -154,9 +154,9 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Regex Evaluation                       | Scripting      | RegexEval                        | Y           | Y         |          | 
 | Replace in string                      | Transform      | ReplaceString                    | Y           | Y         |          | 
 | Reservoir Sampling                     | Statistics     | ReservoirSampling                | Y           | Y         |          | 
-| REST Client                            | Lookup         | Rest                             |            |          |          | 
+| REST Client                            | Lookup         | Rest                             | Y           | Y         |          | 
 | Row denormaliser                       | Transform      | Denormaliser                     | Y           | Y         |          | 
-| Row flattener                          | Transform      | Flattener                        |            |          |          | 
+| Row flattener                          | Transform      | Flattener                        | Y           | Y         |          | 
 | Row Normaliser                         | Transform      | Normaliser                       | Y           | Y         |          | 
 | RSS Input                              | Input          | RssInput                         |            |          |          | 
 | RSS Output                             | Output         | RssOutput                        |            |          |          | 
@@ -199,23 +199,23 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Stream lookup                          | Lookup         | StreamLookup                     | Y           | Y         |          | 
 | SSTable Output                         | Big Data       | SSTableOutput                    |            |          |          | 
 | String operations                      | Transform      | StringOperations                 | Y           | Y         |          | 
-| Strings cut                            | Transform      | StringCut                        |            |          |          | 
+| Strings cut                            | Transform      | StringCut                        | Y           | Y         |          | 
 | Switch / Case                          | Flow           | SwitchCase                       | Y           | Y         |          | 
 | Symmetric Cryptography                 | Cryptography   | SymmetricCryptoTrans             |            |          |          | 
 | Synchronize after merge                | Output         | SynchronizeAfterMerge            |            |          |          | 
 | Table Agile Mart                       | Agile          |                                  |            |          |          | 
-| Table Compare                          | Utility        | TableCompare                     |            |          |          | 
-| Table exists                           | Lookup         | TableExists                      |            |          |          | 
+| Table Compare                          | Utility        | TableCompare                     | Y           | Y         |          | 
+| Table exists                           | Lookup         | TableExists                      | Y           | Y         |          | 
 | Table input                            | Input          | TableInput                       | Y           | Y         | Tested with MySQL         | 
 | Table output                           | Output         | TableOutput                      | Y           | Y         |          | 
 | Teradata Fastload Bulk Loader          | Bulk loading   | TeraFast                         |            |          |          | 
 | Teradata TPT Insert Upsert Bulk Loader | Bulk loading   | TeraDataBulkLoader               |            |          |          | 
 | Text file input                        | Input          | TextFileInput                    | Y           | Y         |          | 
 | Text file output                       | Output         | TextFileOutput                   | Y           | Y         |          | 
-| Transformation Executor                | Flow           |                                  |            |          |          | 
+| Transformation Executor                | Flow           |                                  | Y           | Y         |          | 
 | Unique rows                            | Transform      | Unique                           | Y           | Y         |          | 
 | Unique rows (HashSet)                  | Transform      | UniqueRowsByHashSet              | Y           | Y         |          | 
-| Univariate Statistics                  | Statistics     | UnivariateStats                  |            |          |          | 
+| Univariate Statistics                  | Statistics     | UnivariateStats                  | Y           | Y         |          | 
 | Update                                 | Output         | Update                           | Y           | Y         |          | 
 | User Defined Java Class                | Scripting      | UserDefinedJavaClass             | Y           | Y         |          | 
 | User Defined Java Expression           | Scripting      | Janino                           | Y           | Y         |          | 
@@ -223,7 +223,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Vertica Bulk Loader                    | Bulk loading   | VerticaBulkLoader                | Y           | Y         |          | 
 | Web services lookup                    | Lookup         | WebServiceLookup                 | Y           | Y         |          | 
 | Knowledge Flow                         | Data Mining    | KF                               |            |          |          | 
-| Write to log                           | Utility        | WriteToLog                       |            |          |          | 
+| Write to log                           | Utility        | WriteToLog                       | Y           | Y         |          | 
 | XBase input                            | Input          | XBaseInput                       | Y           | Y         |          | 
 | XML Input Stream (StAX)                | Input          | XMLInputStream                   | Y           | Y         |          | 
 | XML Join                               | Joins          | XMLJoin                          | Y           | Y         |          | 
