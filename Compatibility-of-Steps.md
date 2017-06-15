@@ -20,8 +20,8 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Call DB Procedure                      | Lookup         | DBProc                           |            |          |          | 
 | Call Endpoint                          | BA Server      | CallEndpointStep                 |            |          |          | 
 | Change file encoding                   | Utility        | ChangeFileEncoding               |            |          |          | 
-| Cassandra input                        | Big Data       | CassandraInput                   |            |          |          | 
-| Cassandra output                       | Big Data       | CassandraOutput                  |            |          |          | 
+| Cassandra input                        | Big Data       | CassandraInput                   | Y           | Y         | Tested with Cassandra 2.0.7         | 
+| Cassandra output                       | Big Data       | CassandraOutput                  | Y           | Y         | Tested with Cassandra 2.0.7         | 
 | Check if a column exists               | Lookup         | ColumnExists                     | Y           | Y         |          | 
 | Check if file is locked                | Lookup         | FileLocked                       |            |          |          | 
 | Check if webservice is available       | Lookup         | WebServiceAvailable              | Y           | Y         |          | 
@@ -244,6 +244,8 @@ Non-standard steps include, but not limited to, those in the marketplace.
 | Apache Kafka Consumer                                  | Input           | KafkaConsumer                            | Y           | Y         |          | 
 | Apache Kafka Producer                                  | Output           | KafkaProducer                            | Y           | Y         |          |
 | CPython Script Executor                                  | Statistics           | CPythonScriptExecutor                            | Y*           | Y         | Cannot make a plot          | 
+| Execute R Script                       | Scripting      | PRScript                         | Y           | Y         | PRScript: 0.0.4, R: 3.1.1, rJava: 0.9-8, webSpoon: 0.7.1.9, openjdk: 1.8.0_131         | 
 | MQTT Subscriber                                  | Input           | MQTTSubscriberMeta                            | Y           | Y         |          | 
 | MQTT Publisher                                  | Output           | MQTTPublisherMeta                            | Y           | Y         |          | 
-| PRScript                                  | Scripting           | Execute R Script                            | Y           | Y         | PRScript: 0.0.4, R: 3.1.1, rJava: 0.9-8, webSpoon: 0.7.1.9, openjdk: 1.8.0_131         | 
+| Rule Engine                            | Validation     | Jare\_Rule\_Engine\_Plugin       | Y           | Y         |          |
+| Rule Engine Client                     | Validation     | Jare\_Rule\_Engine\_Client\_Plugin | Y         | Y         |          |
