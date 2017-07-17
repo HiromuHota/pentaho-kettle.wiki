@@ -150,7 +150,7 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | Process files                          | Utility        | ProcessFiles                     |            |          |          | 
 | Properties Output                      | Output         | PropertyOutput                   | Y           | Y         |          | 
 | Property Input                         | Input          | PropertyInput                    |            |          |          | 
-| R script executor                      | Statistics     | RScriptExecutor                  |            |          |          | 
+| R script executor                      | Statistics     | RScriptExecutor                  | Y           | Y         | R: 3.3.3, rJava: 0.9-8, webSpoon: 0.7.1.11, openjdk: 1.8.0_131, libjri.so in `/usr/local/tomcat/native-jni-lib/`         | 
 | Regex Evaluation                       | Scripting      | RegexEval                        | Y           | Y         |          | 
 | Replace in string                      | Transform      | ReplaceString                    | Y           | Y         |          | 
 | Reservoir Sampling                     | Statistics     | ReservoirSampling                | Y           | Y         |          | 
@@ -244,7 +244,7 @@ Non-standard steps include, but not limited to, those in the marketplace.
 | Apache Kafka Consumer                                  | Input           | KafkaConsumer                            | Y           | Y         |          | 
 | Apache Kafka Producer                                  | Output           | KafkaProducer                            | Y           | Y         |          |
 | CPython Script Executor                                  | Statistics           | CPythonScriptExecutor                            | Y*           | Y         | Cannot make a plot          | 
-| Execute R Script                       | Scripting      | PRScript                         | Y           | Y         | PRScript: 0.0.4, R: 3.1.1, rJava: 0.9-8, webSpoon: 0.7.1.9, openjdk: 1.8.0_131         | 
+| Execute R Script                       | Scripting      | PRScript                         | Y           | Y         | PRScript: 0.0.4, R: 3.1.1, rJava: 0.9-8, webSpoon: 0.7.1.9, openjdk: 1.8.0_131, libjri.so in `/usr/local/tomcat/native-jni-lib/`         | 
 | MQTT Subscriber                                  | Input           | MQTTSubscriberMeta                            | Y           | Y         |          | 
 | MQTT Publisher                                  | Output           | MQTTPublisherMeta                            | Y           | Y         |          | 
 | Rule Engine                            | Validation     | Jare\_Rule\_Engine\_Plugin       | Y           | Y         |          |
