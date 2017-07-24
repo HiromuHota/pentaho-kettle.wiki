@@ -1,28 +1,14 @@
 # Background
 
-All the configuration files, e.g., `repository.xml`, `.spoonrc`, etc., are in the server side, specifically, in `$HOME/.kettle` folder.
-This home folder is owned by the user who runs the Tomcat; thus, every end-user accessing the same server shares the same configuration.
+Spoon manages configuration files in `$HOME/.kettle` for repository.xml, .spoonrc, etc.; and in `$HOME/.pentaho/metastore` for NamedCluster, Default Run Configuration, etc.
+This is also true for webSpoon: user configurations are managed in these folders of the server.
+These folders are owned by the user who runs the Tomcat; thus, every end-user accessing the same server shares the same configuration.
 To make webSpoon truly multi-user ready, these configuration files have to be managed separately for each user.
 
 # Scope
 
 There are other things that have to be considered in terms of configuration management; namely, third-party JDBC drivers, plugins downloaded from marketplace, etc.
-These things would require some architectural changes; hence, I'd like to put them aside and focus on `$HOME/.kettle` here.
-I don't know if `$HOME/.pentaho` is application-wide configuration or user-specific.
-
-# What is currenly managed?
-
-According to the [official help](https://help.pentaho.com/Documentation/7.1/0P0/Managing_the_Pentaho_Server/Change_the_PDI_Home_Directory_Location) and observations, the following files in `$HOME/.kettle` manage user-specific configuration.
-
-| Item  | Description  |
-|---|---|
-| kettle.properties  | Main PDI properties file; contains global variables for low-level PDI settings  |
-| shared.xml  | Shared objects file  |
-| db.cache  | The database cache for metadata  |
-| repositories.xml  | Connection details for PDI database or solution repositories  |
-| .spoonrc  | User interface settings, including the last opened transformation/job  |
-| .languageChoice  | Default language for the PDI client tool |
-| xulSettings.properties | Not documented |
+These things would require some architectural changes; hence, I'd like to put them aside and focus on `$HOME/.kettle` and `$HOME/.pentaho/metastore` here.
 
 # How should they be managed?
 
@@ -43,8 +29,64 @@ The table below shows what each role is required to do.
 
 # Current status
 
-<del>
-I will choose the cookie method because of no management task for admin-user and fair amount of developments.
-It will be developed in a separate branch `webspoon-6.1_cookie` for a while.
-</del>
-Any feedback will be welcomed!
+0.7.1.11 has taken the first approach "Files".
+As a result, a part of configuration files in `$HOME/.kettle` (see the table below) and all in `$HOME/.pentaho/metastore` are dedicated to each end-user **only if user authentication is enabled like  described in [here](https://github.com/HiromuHota/pentaho-kettle#user-authentication)**.
+
+| Item  | Description  | As of 0.7.1.11 | Desired | Comments |
+|---|---|---|---|---|
+| kettle.properties  | Main PDI properties file; contains global variables for low-level PDI settings  | Shared | <-- | This affects all users; hence, should be managed only by admin. |
+| shared.xml  | Shared objects file  | Dedicated | <-- | |
+| db.cache  | The database cache for metadata  | Dedicated | <-- | |
+| repositories.xml  | Connection details for PDI database or solution repositories  | Shared | Dedicated | It takes more engineering effort to change. |
+| .spoonrc  | User interface settings, including the last opened transformation/job  | Dedicated | <-- | |
+| .languageChoice  | Default language for the PDI client tool | Shared | Dedicated | It takes more engineering effort to change, but one global setting may be just fine. |
+| xulSettings.properties | Not documented | Dedicated | <--| |
+
+The directory structures are as below.
+
+```
+$HOME/.kettle/
+├── .languageChoice
+├── kettle.properties
+├── repositories.xml
+└── users
+    ├── user1
+    │   ├── .spoonrc
+    │   ├── data
+    │   │   └── Untitled.ktr
+    │   ├── db.cache-7.1.0.0-12
+    │   ├── shared.xml
+    │   ├── shared.xml.backup
+    │   └── xulSettings.properties
+    └── user2
+        ├── .spoonrc
+        └── data
+```
+
+As can be seen in the directory tree, `data` folder is **experimentally** created under `$HOME/.kettle/users/$username/data`.
+This folder is meant to store Kettle files and prevents them from being dispersed in the server.
+
+```
+$HOME/.pentaho/
+├── caches
+│   ├── ehcache
+│   └── libfonts2
+├── classic-engine
+│   ├── system
+│   └── user
+└── users
+    ├── user1
+    │   └── metastore
+    │       └── pentaho
+    │           ├── Default\ Run\ Configuration
+    │           │   └── Configuration\ 2.xml
+    │           ├── NamedCluster
+    │           │   └── test.xml
+    │           └── Spark\ Run\ Configuration
+    │               └── Configuration\ 3.xml
+    └── user2
+        └── metastore
+            └── pentaho
+                └── Default\ Run\ Configuration
+                    └── Configuration\ 1.xml
+```
