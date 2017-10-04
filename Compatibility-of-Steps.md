@@ -247,5 +247,7 @@ Non-standard steps include, but not limited to, those in the marketplace.
 | Execute R Script                       | Scripting      | PRScript                         | Y           | Y         | PRScript: 0.0.4, R: 3.1.1, rJava: 0.9-8, webSpoon: 0.7.1.9, openjdk: 1.8.0_131, libjri.so in `/usr/local/tomcat/native-jni-lib/`         | 
 | MQTT Subscriber                                  | Input           | MQTTSubscriberMeta                            | Y           | Y         |          | 
 | MQTT Publisher                                  | Output           | MQTTPublisherMeta                            | Y           | Y         |          | 
+| PDI Jira | | JiraPlugin | Y | Y | Tested with 0.6.1 |
+| Ruby Script | Scripting | TypeExitRubyStep | Y | Y (0.7.1.13+) | Tested with 1.3.4 |
 | Rule Engine                            | Validation     | Jare\_Rule\_Engine\_Plugin       | Y           | Y         |          |
 | Rule Engine Client                     | Validation     | Jare\_Rule\_Engine\_Client\_Plugin | Y         | Y         |          |
