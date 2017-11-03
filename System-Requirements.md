@@ -22,8 +22,8 @@ This information is originally from [here](http://www.eclipse.org/rap/noteworthy
 | Tomcat 8.0.30 and higher  | Yes  |   |
 | Tomcat 8.0.29 and lower  | Yes  | Note: `http://address:port/spoon` is not redirected to `http://address:port/spoon/`  |
 | Tomcat 7.0.28 and higher  | Yes  |   |
-| Tomcat 7.0.27 and lower  | No  | Reason: bug in handling `url-pattern` of an empty string |
-| Tomcat 6.0.X and lower | No  | Reason: `url-pattern` of an empty string not supported by servlet 2.5 and lower |
+| Tomcat 7.0.27 and lower  | Yes (0.7.0.8+)  | See #25 |
+| Tomcat 6.0.X | Yes (0.7.0.8+)  | See #25 |
 | Jetty  | Not well tested  | Only 9.3.8 was tested and confirmed to be compatible  |
 
 ## Java
@@ -37,6 +37,7 @@ webSpoon does not work with Java 7 since the dependent library (Eclipse RAP/RWT)
 ## Operating systems
 
 - Ubuntu 14.04
-- Mac OS X El Capitan
+- CentOS 7.4
+- Mac OS X El Capitan, Sierra
 - Windows 7 Professional
 - Windows 10 Professional
