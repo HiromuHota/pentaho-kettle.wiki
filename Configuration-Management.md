@@ -1,6 +1,6 @@
 # Background
 
-Spoon manages configuration files in `$HOME/.kettle` for repository.xml, .spoonrc, etc.; and in `$HOME/.pentaho/metastore` for NamedCluster, Default Run Configuration, etc.
+Spoon manages configuration files in `$HOME/.kettle` for repositories.xml, .spoonrc, etc.; and in `$HOME/.pentaho/metastore` for NamedCluster, Default Run Configuration, etc.
 This is also true for webSpoon: user configurations are managed in these folders of the server.
 These folders are owned by the user who runs the Tomcat; thus, every end-user accessing the same server shares the same configuration.
 To make webSpoon truly multi-user ready, these configuration files have to be managed separately for each user.
@@ -30,14 +30,15 @@ The table below shows what each role is required to do.
 # Current status
 
 0.7.1.11 has taken the first approach "Files".
-As a result, a part of configuration files in `$HOME/.kettle` (see the table below) and all in `$HOME/.pentaho/metastore` are dedicated to each end-user **only if user authentication is enabled like  described in [here](https://github.com/HiromuHota/pentaho-kettle#user-authentication)**.
+As a result, a part of configuration files in `$HOME/.kettle/users/$username` (see the table below) and all in `$HOME/.pentaho/metastore/users/$username` are dedicated to `$username` **only if user authentication is enabled like  described in [here](https://github.com/HiromuHota/pentaho-kettle#user-authentication)**.
+If not, the same configurations direct under `$HOME/.kettle` and `$HOME/.pentaho/metastore` are used for anyone accessing it.
 
-| Item  | Description  | As of 0.7.1.11 | Desired | Comments |
+| Item  | Description  | As of 0.8.0.13 | Desired | Comments |
 |---|---|---|---|---|
 | kettle.properties  | Main PDI properties file; contains global variables for low-level PDI settings  | Shared | <-- | This affects all users; hence, should be managed only by admin. |
 | shared.xml  | Shared objects file  | Dedicated | <-- | |
 | db.cache  | The database cache for metadata  | Dedicated | <-- | |
-| repositories.xml  | Connection details for PDI database or solution repositories  | Shared | Dedicated | It takes more engineering effort to change. |
+| repositories.xml  | Connection details for PDI database or solution repositories  | Dedicated | <-- | |
 | .spoonrc  | User interface settings, including the last opened transformation/job  | Dedicated | <-- | |
 | .languageChoice  | Default language for the PDI client tool | Shared | Dedicated | It takes more engineering effort to change, but one global setting may be just fine. |
 | xulSettings.properties | Not documented | Dedicated | <--| |
@@ -48,13 +49,13 @@ The directory structures are as below.
 $HOME/.kettle/
 ├── .languageChoice
 ├── kettle.properties
-├── repositories.xml
 └── users
     ├── user1
     │   ├── .spoonrc
     │   ├── data
     │   │   └── Untitled.ktr
     │   ├── db.cache-7.1.0.0-12
+    │   ├── repositories.xml
     │   ├── shared.xml
     │   ├── shared.xml.backup
     │   └── xulSettings.properties
