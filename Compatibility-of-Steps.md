@@ -243,6 +243,7 @@ Non-standard steps include, but not limited to, those in the marketplace.
 |----------------------------------------|----------------|----------------------------------|------------|----------|----------| 
 | Apache Kafka Consumer                                  | Input           | KafkaConsumer                            | Y           | Y         |          | 
 | Apache Kafka Producer                                  | Output           | KafkaProducer                            | Y           | Y         |          |
+| CKAN DataStore Writer for Pentaho Data Integration | Output | ckan_datastore | Y | Y ||
 | CPython Script Executor                                  | Statistics           | CPythonScriptExecutor                            | Y*           | Y         | Cannot make a plot          | 
 | Execute R Script                       | Scripting      | PRScript                         | Y           | Y         | PRScript: 0.0.4, R: 3.1.1, rJava: 0.9-8, webSpoon: 0.7.1.9, openjdk: 1.8.0_131, libjri.so in `/usr/local/tomcat/native-jni-lib/`         | 
 | MQTT Subscriber                                  | Input           | MQTTSubscriberMeta                            | Y           | Y         |          | 
