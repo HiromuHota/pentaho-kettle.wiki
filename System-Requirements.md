@@ -24,7 +24,7 @@ This information is originally from [here](http://www.eclipse.org/rap/noteworthy
 | Tomcat 7.0.28 and higher  | Yes  |   |
 | Tomcat 7.0.27 and lower  | Yes (0.7.0.8+)  | See #25 |
 | Tomcat 6.0.X | Yes (0.7.0.8+)  | See #25 |
-| Jetty  | Not well tested  | Only 9.3.8 was tested and confirmed to be compatible  |
+| Jetty  | Yes  | Tested with 9.2.22, 9.3.21, and 9.4.7 |
 
 ## Java
 
