@@ -36,6 +36,85 @@ There are many supported file systems: SFTP, HTTPS, WebDAV; and some of them hav
 Pentaho Enterprise Repository offer a user authentication and a fine-grained access control to Kettle files.
 For this reason, the author (@HiromuHota) recommends using Pentaho Enterprise Repository in webSpoon.
 
+## File access control by a custom security manager (experimental)
+
+End-users can be restricted from accessing to the local file system by enabling a (custom) security manager as follows.
+
+1. Enable [user authentication](https://github.com/HiromuHota/pentaho-kettle#user-authentication)
+2. Copy `webspoon-security-8.0.0.0-28-XX.jar` to `"$CATALINA_HOME"/lib`
+3. Edit `bin/setenv.sh` as `CLASSPATH="$CATALINA_HOME"/lib/webspoon-security-8.0.0.0-28-XX.jar`
+4. Create `$HOME/.kettle/users` and `$HOME/.pentaho/users` if not exist
+5. Define environment variables and restart Tomcat
+
+```
+$ export CATALINA_OPTS="-Djava.security.manager=org.pentaho.di.security.WebSpoonSecurityManager -Djava.security.policy="$CATALINA_HOME"/conf/catalina.policy"
+$ ./bin/startup.sh
+```
+
+Your policy file `"$CATALINA_HOME"/conf/catalina.policy` should include the following permissions.
+
+```
+grant
+{
+  permission java.io.FilePermission "${java.io.tmpdir}", "read";
+  permission java.io.FilePermission "${java.io.tmpdir}/-", "read,write,delete";
+  permission java.io.FilePermission "${catalina.home}/webapps/spoon/rwt-resources", "write,delete";
+  permission java.io.FilePermission "${catalina.home}/webapps/spoon/rwt-resources/-", "read,write,delete";
+
+  permission java.io.FilePermission "${java.home}/lib/-", "read";
+  permission java.io.FilePermission "${catalina.home}/webapps/spoon/-", "read";
+  permission java.io.FilePermission "${user.home}/.pentaho", "read";
+  permission java.io.FilePermission "${user.home}/.pentaho/metastore", "read";
+  permission java.io.FilePermission "${catalina.home}/lib/-", "read";
+  permission java.io.FilePermission "${catalina.home}/plugins/-", "read";
+  permission java.io.FilePermission "${catalina.home}/ui/-", "read";
+  permission java.io.FilePermission "${catalina.home}/-", "read";
+  permission java.io.FilePermission "${catalina.home}/.", "read";
+  permission java.io.FilePermission "repositories.xml", "read";
+};
+```
+
+### How it works
+
+`org.pentaho.di.security.WebSpoonSecurityManager` is a security manager, tailor-made for webSpoon.
+It was designed so that only local file access triggered by end-users (more precisely UIThread and its child threads) is controlled.
+If it is enabled, end-users can only access `$HOME/.kettle/users/$username` and `$HOME/.pentaho/users/$username` except for those listed in the policy file.
+
+This effectively restricts steps and job entries such as "Shell" from running because spawning another process  requires access to `<<ALL FILES>>` (meaning anywhere in the local file system).
+However, this does not apply to "User Defined Java Class" and "Modified Java Script Value" because they are executed within JVM.
+They are restricted only from accessing outside of permitted directories and not from running.
+
+
+### SpoonGit
+
+The custom security manager and SpoonGit can be used simultaneously with a few restrictions, but requires following configurations.
+
+1. Define an environment variable `export GIT_CONFIG_NOSYSTEM=True`
+2. Add the following permissions to your policy file:
+
+```
+grant {
+  permission java.io.FilePermission "${user.home}/.gitconfig", "read";
+  permission java.io.FilePermission "${user.home}/.gitignore_global", "read";
+}
+```
+
+Restriction 1: Hooks do not work.
+If hooks are present in `.git/hooks` and are executable, an error `access denied ("java.io.FilePermission" "<<ALL FILES>>" "execute")` will occur.
+Please remove those hooks or do not enable the custom security manager.
+
+Restriction 2: Use HTTP(S) instead of SSH.
+Technically, SSH can be used with the following permissions, but no one wants to do this because every end-user will be using the same (git) user and will have access to the private keys.
+
+```
+grant {
+  permission java.io.FilePermission "${user.home}/.ssh", "read";
+  permission java.io.FilePermission "${user.home}/.ssh/-", "read";
+}
+```
+
+Let me assure you that username and password used for the HTTP(S) authentication are cached for your convenience during the session, but not shared with other end-users.
+
 ## Steps and job entries restriction
 
 Download [kettle-steps.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.0.0.0-R/engine/src/main/resources/kettle-steps.xml) and [kettle-job-entries.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.0.0.0-R/engine/src/main/resources/kettle-job-entries.xml) to under `$CATALINA_HOME`.
