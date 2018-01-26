@@ -6,6 +6,7 @@
     * [Security](./Admin%3A-Security)
     * [System Requirements](./Admin%3A-System-Requirements)
   * Dev
+    * [Antipatterns in webSpoon](./Dev%3A-Antipatterns-in-webSpoon)
     * [How webSpoon runs on RWT](./Dev%3A-How-webSpoon-runs-on-RWT)
     * [OSGi](./Dev%3A-OSGi)
   * User

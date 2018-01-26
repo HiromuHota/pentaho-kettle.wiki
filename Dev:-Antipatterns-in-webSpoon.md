@@ -1,0 +1,133 @@
+# Background
+
+Due to the differences between SWT and RAP/RWT (see [here](http://www.eclipse.org/rap/developers-guide/devguide.php?topic=rwt.html&version=3.3) for details), there are some anti-patterns that should be avoided when developing webSpoon and (webSpoon-) compatible plugins.
+
+# Avoid sharing session-unique instances among sessions
+
+The *singleton pattern* is a design pattern where only one instance of a class is created.
+This pattern can be seen here and there in Spoon's source code.
+An example is `GUIResource`, which mainly manages colors, fonts, and images.
+The following code snippet (excerpt of [here](https://github.com/pentaho/pentaho-kettle/blob/8.0.0.0-R/ui/src/main/java/org/pentaho/di/ui/core/gui/GUIResource.java)) illustrates how it is ensured that `GUIResource` can only be instantiated once.
+The resources (colors, fonts, and images) are accessed through `GUIResource.getInstance()`.
+
+```
+public class GUIResource {
+  private static GUIResource guiResource;
+
+  // Making the constructor private prevents instantiation from outside
+  private GUIResource( Display display ) {
+  ...
+  }
+
+  public static final GUIResource getInstance() {
+    if ( guiResource != null ) {
+      return guiResource;
+    }
+    guiResource = new GUIResource( PropsUI.getDisplay() );
+    return guiResource;
+  }
+}
+```
+
+`Spoon` is another example that takes the singleton pattern (not strictly as it can be instantiated more than once).
+If you look at the following code snippet (excerpt of [here](https://github.com/pentaho/pentaho-kettle/blob/8.0.0.0-R/ui/src/main/java/org/pentaho/di/ui/spoon/Spoon.java)), you would notice that `Display` is a member field of `Spoon`.
+This means that `Spoon` can only manages a single instance of `Display`.
+The singleton pattern for `Spoon` class is nothing wrong for Spoon that servers only a single user, but makes troubles for webSpoon where `Display` is instantiated for each session.
+
+```
+public class Spoon extends ApplicationWindow implements AddUndoPositionInterface, ..., PartitionSchemasProvider {
+  private static Spoon staticSpoon;
+  private Display display;
+  public static Spoon getInstance() {
+    return staticSpoon;
+  }
+}
+```
+
+Fortunately, RAP/RWT provides [SingletonUtil](http://www.eclipse.org/rap/developers-guide/devguide.php?topic=singletons.html&version=3.3) as a remedy.
+`Spoon.getInstance()` in the following code will return an instance of `Spoon` that is unique to a session.
+As a result, each instance of `Display` can be referenced by their corresponding instance of `Spoon`.
+
+```
+public class Spoon {
+  private Display display;
+  public static Spoon getInstance() {
+    return SingletonUtil.getSessionInstance( Spoon.class );
+  }
+}
+```
+
+The rule-of-thumb is that such a session-unique instance should accessed only by the corresponding session and not by any other.
+Let's look at examples below how this rule can be violated.
+
+## Example: use of the static modifier for session-unique instances
+
+The code below violates the rule, but how?
+
+```
+public class RepositoryOpenSaveDialog extends ThinDialog {
+  private static final Image LOGO = GUIResource.getInstance().getImageLogoSmall();
+}
+```
+
+Let us assume that `GUIResource` has already been adapted to RAP/RWT and `GUIResource.getInstance()` returns a session-unique instance of `GUIResource`.
+An instance of `Image` returned by `GUIResource.getInstance().getImageLogoSmall()` also becomes session-unique.
+When `RepositoryOpenSaveDialog` is instantiated, say in session A, `LOGO` is instantiated and assigned with an instance of `Image` unique to session A.
+By the static modifier, `LOGO` keeps the reference to that particular instance ever after and returns that instance when accessed in any later sessions.
+
+Sharing session-unique instance of `Image` is not necessarily harmful especially when the image is inherently common to all sessions (e.g., the kettle small logo).
+However, issues like [#92](https://github.com/HiromuHota/pentaho-kettle/issues/92) happen when the session A gets terminated and the instance of `Image` is disposed, but accessed by another session.
+To resolve these issues, remove the static modifier as follows:
+
+```
+public class RepositoryOpenSaveDialog extends ThinDialog {
+  private final Image LOGO = GUIResource.getInstance().getImageLogoSmall();
+}
+```
+
+## Example: caching session-unique instances in plugins
+
+PDI plugins, even in webSpoon, have application scope instead of session scope and only one instance is instantiated for each one of these plugins (= effectively singleton).
+Let's take a look at a modified snippet of [HadoopClusterViewTreeExtension](https://github.com/pentaho/big-data-plugin/blob/8.0.0.0-R/legacy/src/main/java/org/pentaho/di/core/hadoop/HadoopClusterViewTreeExtension.java).
+
+```
+public class HadoopClusterViewTreeExtension implements ExtensionPointInterface {
+  private Spoon spoon = null;
+  private Image hadoopClusterImage = null;
+
+  public HadoopClusterViewTreeExtension() {
+    spoon = Spoon.getInstance();
+    hadoopClusterImage = getHadoopClusterImage( spoon.getDisplay() );
+  }
+
+  private void refreshNamedClusterSubtree( SelectionTreeExtension selectionTreeExtension ) {
+    for ( NamedCluster namedCluster : namedClusters ) {
+      createTreeItem( tiNcTitle, namedCluster.getName(), hadoopClusterImage );
+    }
+  }
+}
+```
+
+The constructor assigns a session-unique `Spoon` and (effectively) session-unique `Image` to its member fields.
+These member fields could be technically re-assigned but never in Spoon.
+In webSpoon, this code causes issues such as [#23](https://github.com/HiromuHota/pentaho-kettle/issues/23) and a non-reported issue resolved by [adbb00a](https://github.com/HiromuHota/big-data-plugin/commit/adbb00a697400e52a5e42774d7464bde214dce45).
+To resolve the issues, stop caching session-unique instances in the member fields and retrieve them on-demand.
+The code below is the corrected one.
+
+```
+public class HadoopClusterViewTreeExtension implements ExtensionPointInterface {
+  // private Spoon spoon = null;
+  // private Image hadoopClusterImage = null;
+
+  public HadoopClusterViewTreeExtension() {
+    // spoon = Spoon.getInstance();
+    // hadoopClusterImage = getHadoopClusterImage( spoon.getDisplay() );
+  }
+
+  private void refreshNamedClusterSubtree( SelectionTreeExtension selectionTreeExtension ) {
+    for ( NamedCluster namedCluster : namedClusters ) {
+      createTreeItem( tiNcTitle, namedCluster.getName(), getHadoopClusterImage( Spoon.getInstance().getDisplay() ) ) );
+    }
+  }
+}
+```
