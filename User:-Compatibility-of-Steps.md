@@ -14,6 +14,8 @@ The list of standard steps here is the same as the one in [here](http://wiki.pen
 | ARFF Output                            | Data Mining    | Arff Output                      |            |          |          | 
 | Automatic Documentation Output         | Output         | AutoDoc                          | Y           | Y         |          | 
 | Avro input                             | Input          | AvroInput                        |            |          |          | 
+| Avro Input (New)                       | Input          | AvroInputNew                     |            | Y (See [#86](https://github.com/HiromuHota/pentaho-kettle/issues/86))        |          |
+| Avro Output                            | Output         | AvroOutput                       |            | Y (See [#86](https://github.com/HiromuHota/pentaho-kettle/issues/86))        |          |
 | Block this step until steps finish     | Flow           | BlockUntilStepsFinish            | Y           | Y         |          | 
 | Blocking Step                          | Flow           | BlockingStep                     | Y           | Y         |          | 
 | Calculator                             | Transform      | Calculator                       | Y           | Y         |          | 
