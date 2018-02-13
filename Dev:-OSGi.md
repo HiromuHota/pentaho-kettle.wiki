@@ -17,14 +17,13 @@ The current setup of webSpoon is RWT standalone.
 |---|---|---|---|
 | Implemented? | Yes | Yes | Not yet |
 | OSGi-compliant? | No | No | Yes |
-| Plugin registry thru | PDI-OSGI-Bridge | PDI-OSGI-Bridge | ? |
-
-The low-hanging fruit would be webSpoon (RWT standalone) with [PDI-OSGI-Bridge](http://wiki.pentaho.com/display/PEOpen/OSGI+in+Kettle) and I'm currently working on it.
-I'm also working on the webSpoon as an OSGi bundle.
+| Plugin registry thru | PDI-OSGI-Bridge | [PDI-OSGI-Bridge](http://wiki.pentaho.com/display/PEOpen/OSGI+in+Kettle) | ? |
 
 # Current status
 
-I am able to launch Apache Karaf by adding PDI-OSGI-Bridge and related dependencies.
+<del>I am able to launch Apache Karaf by adding PDI-OSGI-Bridge and related dependencies.
 As a result, the Marketplace plugin can now be used in webSpoon.
 However, Apache Tomcat won't stop gracefully maybe because of the daemon threads related to Apache Karaf.
-This known bug is the reason why the development branch (webspoon-6.1_karaf) cannot be merged to the branch webspoon-6.1.
+This known bug is the reason why the development branch (webspoon-6.1_karaf) cannot be merged to the branch webspoon-6.1.</del>
+
+Update [2/12/18]: webSpoon can launch Apache Karaf and use PDI Plugin OSGi bundles.
