@@ -3,6 +3,7 @@
     * [Cloud Deployment](./Admin%3A-Cloud-Deployment)
     * [Configuration Management](./Admin%3A-Configuration-Management)
     * [Deploy as a servlet](./Admin%3A-Deploy-as-a-servlet)
+    * [Logging](./Admin%3A-Logging)
     * [Security](./Admin%3A-Security)
     * [System Requirements](./Admin%3A-System-Requirements)
   * Dev
