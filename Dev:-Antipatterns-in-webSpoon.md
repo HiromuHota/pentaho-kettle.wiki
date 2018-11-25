@@ -1,6 +1,4 @@
-# Background
-
-Due to the differences between SWT and RAP/RWT (see [here](http://www.eclipse.org/rap/developers-guide/devguide.php?topic=rwt.html&version=3.3) for details), there are some anti-patterns that should be avoided when developing webSpoon and (webSpoon-) compatible plugins.
+Due to the [differences between RWT and SWT](https://www.eclipse.org/rap/developers-guide/devguide.php?topic=rwt.html), there are some anti-patterns that should be avoided when developing webSpoon and (webSpoon-) compatible plugins.
 
 # Avoid sharing session-unique instances among sessions
 
@@ -35,7 +33,8 @@ This means that `Spoon` can only manages a single instance of `Display`.
 The singleton pattern for `Spoon` class is nothing wrong for Spoon that servers only a single user, but makes troubles for webSpoon where `Display` is instantiated for each session.
 
 ```
-public class Spoon extends ApplicationWindow implements AddUndoPositionInterface, ..., PartitionSchemasProvider {
+public class Spoon extends ApplicationWindow implements AddUndoPositionInterface,
+    ..., PartitionSchemasProvider {
   private static Spoon staticSpoon;
   private Display display;
   public static Spoon getInstance() {
@@ -126,8 +125,25 @@ public class HadoopClusterViewTreeExtension implements ExtensionPointInterface {
 
   private void refreshNamedClusterSubtree( SelectionTreeExtension selectionTreeExtension ) {
     for ( NamedCluster namedCluster : namedClusters ) {
-      createTreeItem( tiNcTitle, namedCluster.getName(), getHadoopClusterImage( Spoon.getInstance().getDisplay() ) ) );
+      createTreeItem( tiNcTitle, namedCluster.getName(),
+        getHadoopClusterImage( Spoon.getInstance().getDisplay() ) ) );
     }
   }
 }
 ```
+
+# Avoid use of unimplemented SWT APIs
+
+## Example: drawing on an Image
+
+SWT can paint on any widgets or image, while RAP/RWT can only paint on `Canvas` widget.
+SWT supports the following codes:
+
+```
+  Image image = new Image( device, width, height );
+  GC gc = new GC( image );
+  gc.drawRectangle( 0, 0, 10, 20 );
+```
+
+but RWT does not.
+You can see an example of how this limitation has been overcame in [pdi-dataservice-server-plugin](https://github.com/HiromuHota/pdi-dataservice-server-plugin/commit/3a36a606d76eee40244568726d486b2b0c501fcf).
