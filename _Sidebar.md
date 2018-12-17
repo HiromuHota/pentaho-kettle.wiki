@@ -17,7 +17,7 @@
     * [Kettle files](./User%3A-Kettle-files)
     * [Making Hops](./User%3A-Making-Hops)
     * [Page Not Loading](./User%3A-Page-Not-Loading)
-    * [Query parameters for File open (Deprecated)](./User%3A-Query-parameters-for-File-open (Deprecated))
+    * [Query parameters for File open (Deprecated)](./User%3A-Query-parameters-for-File-open-(Deprecated))
     * [Query parameters for File open](./User%3A-Query-parameters-for-File-open)
 
 
