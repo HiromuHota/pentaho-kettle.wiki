@@ -81,9 +81,9 @@ For this reason, the author (@HiromuHota) recommends using Pentaho Enterprise Re
 
 End-users can be restricted from accessing to the local file system by enabling a (custom) security manager as follows.
 
-1. Enable [user authentication](https://github.com/HiromuHota/pentaho-kettle#user-authentication)
-2. Copy `webspoon-security-8.0.0.0-28-XX.jar` to `"$CATALINA_HOME"/lib`
-3. Edit `bin/setenv.sh` as `CLASSPATH="$CATALINA_HOME"/lib/webspoon-security-8.0.0.0-28-XX.jar`
+1. Enable [user authentication](https://github.com/HiromuHota/pentaho-kettle/wiki/Admin%3A-Security#user-authentication)
+2. Copy `webspoon-security-8.2.0.0-342-XX.jar` to `"$CATALINA_HOME"/lib`
+3. Edit `bin/setenv.sh` as `CLASSPATH="$CATALINA_HOME"/lib/webspoon-security-8.2.0.0-342-XX.jar`
 4. Create `$HOME/.kettle/users` and `$HOME/.pentaho/users` if not exist
 5. Define environment variables and restart Tomcat
 
@@ -158,7 +158,7 @@ Let me assure you that username and password used for the HTTP(S) authentication
 
 ## Steps and job entries restriction
 
-Download [kettle-steps.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.0.0.0-R/engine/src/main/resources/kettle-steps.xml) and [kettle-job-entries.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.0.0.0-R/engine/src/main/resources/kettle-job-entries.xml) to under `$CATALINA_HOME`.
+Download [kettle-steps.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.2.0.0-R/engine/src/main/resources/kettle-steps.xml) and [kettle-job-entries.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.2.0.0-R/engine/src/main/resources/kettle-job-entries.xml) to under `$CATALINA_HOME`.
 If you restart Tomcat with the following environment variables, Kettle Engine loads only steps and job entries listed in these XML files.
 If end-users should be restricted from using SHELL for example, remove SHELL element from kettle-job-entries.xml.
 
