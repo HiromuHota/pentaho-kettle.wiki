@@ -12,6 +12,7 @@
     * [FileDialog and DirectoryDialog](./Dev%3A-FileDialog-and-DirectoryDialog)
     * [How webSpoon runs on RWT](./Dev%3A-How-webSpoon-runs-on-RWT)
     * [OSGi](./Dev%3A-OSGi)
+    * [Release](./Dev%3A-Release)
   * User
     * [Compatibility of Job Entries](./User%3A-Compatibility-of-Job-Entries)
     * [Compatibility of Steps](./User%3A-Compatibility-of-Steps)
