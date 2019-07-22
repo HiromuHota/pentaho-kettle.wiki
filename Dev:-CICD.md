@@ -10,8 +10,8 @@ webspoon-docker
 └── pdi-dataservice-server-plugin
     └── pentaho-kettle
         ├── pentaho-commons-xul
-        ├── rap
         └── apache-vfs-browser
+            └── rap
 ```
 
 The repositories that do not depend on other repositories are CI/CD by Travis CI, but some by Jenkins due to their dependencies on others.
