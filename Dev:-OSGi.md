@@ -27,3 +27,23 @@ However, Apache Tomcat won't stop gracefully maybe because of the daemon threads
 This known bug is the reason why the development branch (webspoon-6.1_karaf) cannot be merged to the branch webspoon-6.1.</del>
 
 Update [2/12/18]: webSpoon can launch Apache Karaf and use PDI Plugin OSGi bundles.
+
+# Reverse proxy for OSGi HTTP services
+
+Some of the plugins are provided as OSGi bundles [1] [2], and some of  which serve HTTP service [3].
+They include PDI Repositories Plugin Core (repositories-plugin-core), Pentaho Marketplace (pentaho-marketplace-di), PDI File Open and Save Plugin (file-open-save), and Get Fields Plugin (get-fields).
+
+[1]: https://wiki.pentaho.com/display/PEOpen/6.0+OSGI+documentation
+[2]: https://blog.oncase.com.br/pentaho-6-osgi-what/
+[3]: https://felix.apache.org/documentation/subprojects/apache-felix-http-service.html
+
+The HTTP service is served at `http://ip-address:9051/osgi` (the port may change), which is different from where webSpoon is served: `http://ip-address:8080/spoon`.
+Due to the security restriction by RAP/RWT [4], the domain and port of OSGi should be the same as webSpoon.
+To comply with this restriction, a reverse proxy is being used so that a request `http://ip-address:8080/spoon/osgi/*` is forwarded to `http://ip-address:9051/osgi/*`.
+
+[4]: https://www.eclipse.org/rap/developers-guide/devguide.php?topic=web-embedding.html&version=3.7#security
+
+# Allow encoded slash
+
+Encoded slash (e.g., %2F for / and %5C for \\) should be allowed at two places: Tomcat and Spring Security for some of the OSGi plugins work as expected.
+For example, get-fields uses `http://localhost:8080/spoon/osgi/cxf/get-fields/sample/file%3A%2F%2F%2Fhome%2Ftomcat%2F.kettle%2Fdata%2Fsamples%2Ftransformations%2Ffiles%2Fjsonfile.js/json/`.
