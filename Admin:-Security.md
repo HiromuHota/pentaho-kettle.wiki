@@ -158,9 +158,13 @@ Let me assure you that username and password used for the HTTP(S) authentication
 
 ## Steps and job entries restriction
 
-Download [kettle-steps.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.2.0.0-R/engine/src/main/resources/kettle-steps.xml) and [kettle-job-entries.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.2.0.0-R/engine/src/main/resources/kettle-job-entries.xml) to under `$CATALINA_HOME`.
-If you restart Tomcat with the following environment variables, Kettle Engine loads only steps and job entries listed in these XML files.
-If end-users should be restricted from using SHELL for example, remove SHELL element from kettle-job-entries.xml.
+You might want end-users to be restricted from using some step or job entry.
+To do so, take the following steps:
+
+1. Download [kettle-steps.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.3.0.0-R/engine/src/main/resources/kettle-steps.xml) and [kettle-job-entries.xml](https://raw.githubusercontent.com/pentaho/pentaho-kettle/8.3.0.0-R/engine/src/main/resources/kettle-job-entries.xml) to under `$CATALINA_HOME`
+2. [IMPORTANT] Rename these XML files (to `kettle-steps-alternative.xml` and `kettle-job-entries-alternative.xml` for example)
+3. Edit the XML files so that only steps/job entries that are allowed to use are listed
+4. Restart Tomcat with the following environment variable
 
 ```
 export JAVA_OPTS="-DKETTLE_CORE_STEPS_FILE=kettle-steps-alternative.xml -DKETTLE_CORE_JOBENTRIES_FILE=kettle-job-entries-alternative.xml"
