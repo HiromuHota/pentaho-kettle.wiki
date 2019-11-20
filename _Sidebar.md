@@ -1,6 +1,7 @@
   * [Home](./Home)
   * Admin
     * [Cloud Deployment](./Admin%3A-Cloud-Deployment)
+    * [Custom UI](./Admin%3A-Custom-UI)
     * [Configuration Management](./Admin%3A-Configuration-Management)
     * [Deploy as a servlet](./Admin%3A-Deploy-as-a-servlet)
     * [Logging](./Admin%3A-Logging)
