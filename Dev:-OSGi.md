@@ -31,7 +31,15 @@ Update [2/12/18]: webSpoon can launch Apache Karaf and use PDI Plugin OSGi bundl
 # Reverse proxy for OSGi HTTP services
 
 Some of the plugins are provided as OSGi bundles [1] [2], and some of  which serve HTTP service [3].
-They include PDI Repositories Plugin Core (repositories-plugin-core), Pentaho Marketplace (pentaho-marketplace-di), PDI File Open and Save Plugin (file-open-save), and Get Fields Plugin (get-fields).
+As of v0.9.0.21, they are
+
+- Connections Plugin UI (connections-ui)
+- PDI File Open and Save New Plugin (file-open-save-new)
+- PDI File Open and Save Plugin (file-open-save)
+- Get Fields Plugin (get-fields)
+- PDI Repositories Plugin (repositories-plugin)
+- Pentaho Marketplace (pentaho-marketplace-di)
+- Hadoop Cluster Plugin UI (hadoop-cluster-ui)
 
 [1]: https://wiki.pentaho.com/display/PEOpen/6.0+OSGI+documentation
 [2]: https://blog.oncase.com.br/pentaho-6-osgi-what/
