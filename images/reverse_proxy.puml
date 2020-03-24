@@ -1,0 +1,15 @@
+@startuml
+actor User
+node "JVM" {
+  node "Karaf" {
+    component [OSGi HTTP Services] as OSGI
+  }
+  node "Tomcat" {
+    component [Proxy] as Proxy
+    component [webSpoon] as webSpoon
+  }
+}
+User -> Proxy : [:8080/spoon/osgi/*]
+User -> webSpoon : [:8080/spoon/spoon]
+Proxy -> OSGI : [:9051/osgi/*]
+@enduml

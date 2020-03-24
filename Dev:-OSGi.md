@@ -45,11 +45,13 @@ As of v0.9.0.21, they are
 [2]: https://blog.oncase.com.br/pentaho-6-osgi-what/
 [3]: https://felix.apache.org/documentation/subprojects/apache-felix-http-service.html
 
-The HTTP service is served at `http://ip-address:9051/osgi` (the port may change), which is different from where webSpoon is served: `http://ip-address:8080/spoon`.
+The HTTP service is served at `:9051/osgi` (the port may change), which is different from where webSpoon is served: `:8080/spoon`.
 Due to the security restriction by RAP/RWT [4], the domain and port of OSGi should be the same as webSpoon.
-To comply with this restriction, a reverse proxy is being used so that a request `http://ip-address:8080/spoon/osgi/*` is forwarded to `http://ip-address:9051/osgi/*`.
+To comply with this restriction, a reverse proxy is being used so that a request `:8080/spoon/osgi/*` is forwarded to `:9051/osgi/*`.
 
 [4]: https://www.eclipse.org/rap/developers-guide/devguide.php?topic=web-embedding.html&version=3.7#security
+
+![Reverse Proxy](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/wiki/HiromuHota/pentaho-kettle/images/reverse_proxy.puml)
 
 # Allow encoded slash
 
