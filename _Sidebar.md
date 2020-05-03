@@ -11,6 +11,7 @@
     * [Antipatterns in webSpoon](./Dev%3A-Antipatterns-in-webSpoon)
     * [CICD](./Dev%3A-CICD)
     * [FileDialog and DirectoryDialog](./Dev%3A-FileDialog-and-DirectoryDialog)
+    * [DefaultToolTip and ToolTip](./Dev%3A-DefaultToolTip-and-ToolTip)
     * [How webSpoon runs on RWT](./Dev%3A-How-webSpoon-runs-on-RWT)
     * [OSGi](./Dev%3A-OSGi)
     * [Release](./Dev%3A-Release)
