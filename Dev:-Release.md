@@ -22,14 +22,13 @@ Increment version (e.g., from 0.8.2.18 to 0.8.2.19)
   - engine/pom.xml
   - security/pom.xml
   - ui/pom.xml
+  - docker/Dockerfile
 - pdi-dataservice-server-plugin
   - pom.xml
-- webspoon-docker
-  - Dockerfile
 
 ## Add and push tags
 
-0.8.2.X for webspoon-docker and webspoon/0.8.2.X for any other repositories.
+Add a tag: `webspoon/0.8.2.X` and push it.
 
 ## Publish artifacts to GitHub
 
